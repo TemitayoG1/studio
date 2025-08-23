@@ -124,26 +124,26 @@ export default function Home() {
         </div>
         
         <div className="w-full max-w-3xl mt-8">
-            <Card className="partnership-card relative overflow-hidden shadow-lg border">
+            <Card className="partnership-card relative overflow-hidden shadow-lg border bg-white">
                 <CardHeader>
                     <div className="flex items-center gap-3 justify-center">
                         <HeartHandshake className="h-6 w-6 text-primary"/>
-                        <CardTitle className="font-headline text-xl text-center text-primary-foreground">In Partnership With</CardTitle>
+                        <CardTitle className="font-headline text-xl text-center text-foreground">In Partnership With</CardTitle>
                     </div>
                 </CardHeader>
                 <CardContent>
                     <div className="flex justify-around items-start gap-4 text-center">
                         <div className="flex flex-col items-center gap-2">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={80} height={32} data-ai-hint="carbon company logo" className="object-contain" />
-                            <p className="text-xs font-semibold text-primary-foreground">CarbonEx</p>
+                            <p className="text-xs font-semibold text-foreground">CarbonEx</p>
                         </div>
                          <div className="flex flex-col items-center gap-2">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/Screenshot%202025-08-23%2013.16.30.png?alt=media&token=4fccc0fb-3df9-4935-b96c-4da4a15615ed" alt="NICON Insurance Logo" width={80} height={32} data-ai-hint="insurance company logo" className="object-contain" />
-                            <p className="text-xs font-semibold text-primary-foreground">NICON Insurance</p>
+                            <p className="text-xs font-semibold text-foreground">NICON Insurance</p>
                         </div>
                         <div className="flex flex-col items-center gap-2">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-23%20at%201.05.53%20PM.jpeg?alt=media&token=14788596-f2f8-4aea-b99a-e25a02b158fa" alt="eNetworksPay Microfinance Bank Logo" width={80} height={32} data-ai-hint="epos logo" className="object-contain" />
-                            <p className="text-xs font-semibold text-primary-foreground">eNetworksPay</p>
+                            <p className="text-xs font-semibold text-foreground">eNetworksPay</p>
                         </div>
                     </div>
                 </CardContent>
@@ -222,38 +222,14 @@ export default function Home() {
             100% { transform: translate(-50%, -50%) rotate(-360deg); }
         }
         .partnership-card {
-            background-color: hsl(var(--primary) / 0.8);
-            color: hsl(var(--primary-foreground));
+            background-color: hsl(var(--card));
         }
-        .partnership-card::before, .partnership-card::after {
-            content: '';
-            position: absolute;
-            left: -50%;
-            top: -50%;
-            width: 200%;
-            height: 200%;
-            background-repeat: no-repeat;
-            animation: waves 15s linear infinite;
-        }
-
-        .partnership-card::before {
-            background-image:
-              radial-gradient(circle at 50% 50%, hsla(var(--primary-foreground), 0.1) 0%, hsla(var(--primary-foreground), 0) 50%);
-            background-position: 0 0;
-        }
-        .partnership-card::after {
-            background-image:
-              radial-gradient(circle at 50% 50%, hsla(var(--primary-foreground), 0.08) 0%, hsla(var(--primary-foreground), 0) 40%);
-            background-position: 100px 100px;
-            animation-delay: -2.5s;
-        }
-
-        @keyframes waves {
-            from { transform: translate(0, 0); }
-            to { transform: translate(-25%, -25%); }
+        .partnership-card .text-primary-foreground {
+            color: hsl(var(--card-foreground));
         }
 
       `}</style>
     </div>
   );
 }
+
