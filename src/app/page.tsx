@@ -137,8 +137,8 @@ export default function Home() {
       <style jsx>{`
         .green-stream-bg {
           background: 
-            radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.3), transparent),
-            linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--primary) / 0.1) 70%, hsl(var(--primary) / 0.2) 100%);
+            radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.4), transparent),
+            linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--primary) / 0.2) 70%, hsl(var(--primary) / 0.3) 100%);
           background-attachment: fixed;
         }
         .loader {
