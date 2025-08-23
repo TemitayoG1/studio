@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useTransition } from 'react';
-import { Leaf, Flame } from 'lucide-react';
+import { Leaf, Flame, HeartHandshake } from 'lucide-react';
 import { SurveyForm } from '@/components/survey-form';
 import { ProjectSuggestions } from '@/components/project-suggestions';
 import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
@@ -45,7 +45,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="w-full flex-grow flex items-start justify-center z-10">
+      <main className="w-full flex-grow flex flex-col items-center justify-start z-10">
         <div className="w-full max-w-3xl">
           {isPending ? (
             <div className="flex flex-col items-center justify-center text-center p-8 bg-card/80 backdrop-blur-sm rounded-lg shadow-2xl border">
@@ -114,6 +114,24 @@ export default function Home() {
                 <SurveyForm onSurveyComplete={handleSurveySubmit} />
             </>
           )}
+        </div>
+        
+        <div className="w-full max-w-3xl mt-8">
+            <Card className="bg-card/80 backdrop-blur-sm shadow-lg border">
+                <CardHeader>
+                    <div className="flex items-center gap-3 justify-center">
+                        <HeartHandshake className="h-6 w-6 text-primary"/>
+                        <CardTitle className="font-headline text-xl text-center text-foreground">In Partnership With</CardTitle>
+                    </div>
+                </CardHeader>
+                <CardContent>
+                    <div className="flex justify-around items-center gap-4 text-center">
+                        <p className="font-semibold text-muted-foreground">CarbonEx</p>
+                        <p className="font-semibold text-muted-foreground">NICON Insurance</p>
+                        <p className="font-semibold text-muted-foreground">eNetworksPay Microfinance Bank</p>
+                    </div>
+                </CardContent>
+            </Card>
         </div>
       </main>
       <style jsx>{`
@@ -186,3 +204,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
