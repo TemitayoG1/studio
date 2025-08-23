@@ -133,7 +133,7 @@ export default function Home() {
                 </CardHeader>
                 <CardContent>
                     <div className="flex justify-around items-center gap-4 text-center">
-                        <p className="font-semibold text-primary-foreground/90">CarbonEx</p>
+                        <Image src="https://placehold.co/150x50.png" alt="CarbonEx Logo" width={120} height={40} data-ai-hint="carbon company logo" />
                         <Image src="https://placehold.co/150x50.png" alt="NICON Insurance Logo" width={120} height={40} data-ai-hint="insurance company logo" />
                         <Image src="https://placehold.co/150x50.png" alt="eNetworksPay Microfinance Bank Logo" width={120} height={40} data-ai-hint="epos logo" />
                     </div>
