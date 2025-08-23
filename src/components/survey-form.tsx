@@ -1,13 +1,14 @@
+
 "use client";
 
 import React, { useState, useTransition } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, User, Home, CookingPot, Wallet, Check, Phone, Mail, MapPin, PersonStanding, Users, Info } from 'lucide-react';
+import { ChevronLeft, ChevronRight, User, Home, CookingPot, Wallet, Check } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -17,7 +18,6 @@ import { useToast } from '@/hooks/use-toast';
 import { getProjectSuggestions } from '@/app/actions';
 import { formSchema, type SurveyFormData } from '@/lib/schema';
 import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
-import { Textarea } from './ui/textarea';
 
 const steps = [
   { id: 'Step 1', name: 'Personal Details', fields: ['name', 'phoneNumber', 'email', 'village', 'lga', 'state', 'gender', 'age'], icon: <User className="h-6 w-6" /> },
@@ -42,9 +42,41 @@ const stoveReasons = [
     { id: 'Other', label: 'Other' },
 ];
 
+const pageTurnVariants = {
+  enter: (direction: number) => ({
+    zIndex: 1,
+    x: direction > 0 ? '100%' : '-100%',
+    rotateY: 90,
+    opacity: 0,
+    scale: 0.9,
+  }),
+  center: {
+    zIndex: 2,
+    x: 0,
+    rotateY: 0,
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 0.5,
+      ease: [0.43, 0.13, 0.23, 0.96],
+    },
+  },
+  exit: (direction: number) => ({
+    zIndex: 1,
+    x: direction < 0 ? '100%' : '-100%',
+    rotateY: -90,
+    opacity: 0,
+    scale: 0.9,
+    transition: {
+      duration: 0.5,
+      ease: [0.43, 0.13, 0.23, 0.96],
+    },
+  }),
+};
+
 
 export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
-  const [currentStep, setCurrentStep] = useState(0);
+  const [[page, direction], setPage] = useState([0, 0]);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
 
@@ -78,19 +110,19 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
   const watchStoveReason = watch('stoveReason');
 
   const handleNext = async () => {
-    const fields = steps[currentStep].fields;
+    const fields = steps[page].fields;
     const output = await trigger(fields as (keyof SurveyFormData)[]);
 
     if (!output) return;
 
-    if (currentStep < totalSteps - 1) {
-      setCurrentStep((step) => step + 1);
+    if (page < totalSteps - 1) {
+      setPage([page + 1, 1]);
     }
   };
 
   const handlePrevious = () => {
-    if (currentStep > 0) {
-      setCurrentStep((step) => step - 1);
+    if (page > 0) {
+      setPage([page - 1, -1]);
     }
   };
 
@@ -109,6 +141,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
     });
   };
 
+  const currentStep = page;
   const progress = ((currentStep + 1) / totalSteps) * 100;
 
   return (
@@ -126,15 +159,18 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
         <Progress value={progress} className="w-full h-2 [&>div]:bg-gradient-to-r [&>div]:from-primary [&>div]:to-accent" />
       </CardHeader>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardContent>
-            <AnimatePresence mode="wait">
+        <form onSubmit={form.handleSubmit(onSubmit)} style={{ perspective: '1200px' }} className="overflow-hidden">
+          <CardContent className="relative h-[650px]">
+            <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
-                key={currentStep}
-                initial={{ x: 50, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: -50, opacity: 0 }}
-                transition={{ duration: 0.3 }}
+                key={page}
+                custom={direction}
+                variants={pageTurnVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="absolute w-full h-full"
+                style={{ transformOrigin: 'center' }}
               >
                 {currentStep === 0 && (
                     <div className="space-y-4">
@@ -232,3 +268,5 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
     </Card>
   );
 }
+
+    
