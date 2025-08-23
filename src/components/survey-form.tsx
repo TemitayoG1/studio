@@ -1,24 +1,15 @@
-
 "use client";
 
 import React, { useState, useTransition } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, type FieldValues } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, User, MapPin, Users, Flame, Sparkles, Check } from 'lucide-react';
+import { ChevronLeft, ChevronRight, User, Home, CookingPot, Wallet, Check, Phone, Mail, MapPin, PersonStanding, Users, Info } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,12 +17,14 @@ import { useToast } from '@/hooks/use-toast';
 import { getProjectSuggestions } from '@/app/actions';
 import { formSchema, type SurveyFormData } from '@/lib/schema';
 import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
+import { Textarea } from './ui/textarea';
 
 const steps = [
-  { id: 'Step 1', name: 'Personal Details', fields: ['name', 'location'], icon: <User className="h-6 w-6" /> },
-  { id: 'Step 2', name: 'Household Info', fields: ['familySize', 'currentFuel'], icon: <Users className="h-6 w-6" /> },
-  { id: 'Step 3', name: 'Green Interests', fields: ['interestLevel'], icon: <Sparkles className="h-6 w-6" /> },
-  { id: 'Step 4', name: 'Consent & Submit', fields: ['consent'], icon: <Check className="h-6 w-6" /> },
+  { id: 'Step 1', name: 'Personal Details', fields: ['name', 'phoneNumber', 'email', 'village', 'lga', 'state', 'gender', 'age'], icon: <User className="h-6 w-6" /> },
+  { id: 'Step 2', name: 'Household Information', fields: ['householdSize', 'isPrimaryCook'], icon: <Home className="h-6 w-6" /> },
+  { id: 'Step 3', name: 'Cooking Habits & Stove Use', fields: ['cookingFrequency', 'currentStove', 'otherStove', 'stoveReason', 'otherReason'], icon: <CookingPot className="h-6 w-6" /> },
+  { id: 'Step 4', name: 'Adoption & Affordability', fields: ['acceptGasStove', 'canAffordGasStove', 'monthlyIncome'], icon: <Wallet className="h-6 w-6" /> },
+  { id: 'Step 5', name: 'Consent & Submit', fields: ['consent'], icon: <Check className="h-6 w-6" /> },
 ];
 
 const totalSteps = steps.length;
@@ -39,6 +32,16 @@ const totalSteps = steps.length;
 type SurveyFormProps = {
   onSurveyComplete: (suggestions: SuggestRelevantProjectsOutput) => void;
 };
+
+const stoveReasons = [
+    { id: 'cheaper', label: 'It is cheaper' },
+    { id: 'available', label: 'It is easily available' },
+    { id: 'faster', label: 'It cooks faster' },
+    { id: 'safer', label: 'It is safer' },
+    { id: 'cannot_afford', label: 'I cannot afford other stoves' },
+    { id: 'Other', label: 'Other' },
+];
+
 
 export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
   const [currentStep, setCurrentStep] = useState(0);
@@ -49,19 +52,34 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: '',
-      location: '',
-      familySize: 1,
-      currentFuel: 'Wood',
-      interestLevel: 'Medium',
+      phoneNumber: '',
+      email: '',
+      village: '',
+      lga: '',
+      state: '',
+      gender: 'Female',
+      age: 18,
+      householdSize: '1-3',
+      isPrimaryCook: 'Yes',
+      cookingFrequency: 'Three times',
+      currentStove: 'Traditional firewood stove',
+      otherStove: '',
+      stoveReason: [],
+      otherReason: '',
+      acceptGasStove: 'Yes',
+      canAffordGasStove: 'No',
+      monthlyIncome: '',
       consent: false,
     },
   });
 
-  const { trigger, getValues } = form;
+  const { trigger, watch } = form;
+  const watchCurrentStove = watch('currentStove');
+  const watchStoveReason = watch('stoveReason');
 
   const handleNext = async () => {
     const fields = steps[currentStep].fields;
-    const output = await trigger(fields as (keyof SurveyFormData)[], { shouldFocus: true });
+    const output = await trigger(fields as (keyof SurveyFormData)[]);
 
     if (!output) return;
 
@@ -80,10 +98,6 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
     startTransition(async () => {
       const result = await getProjectSuggestions(data);
       if (result.success && result.data) {
-        toast({
-          title: "Profile Submitted!",
-          description: "We've found some projects for you.",
-        });
         onSurveyComplete(result.data);
       } else {
         toast({
@@ -124,73 +138,69 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
               >
                 {currentStep === 0 && (
                     <div className="space-y-4">
-                        <FormField control={form.control} name="name" render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Full Name</FormLabel>
-                                <FormControl><Input placeholder="Jane Doe" {...field} /></FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )} />
-                        <FormField control={form.control} name="location" render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>City or Region</FormLabel>
-                                <FormControl><Input placeholder="e.g., Nairobi, Kenya" {...field} /></FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )} />
+                        <FormField control={form.control} name="name" render={({ field }) => ( <FormItem> <FormLabel>Full Name</FormLabel> <FormControl><Input placeholder="e.g., Adaeze Nwosu" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                        <FormField control={form.control} name="phoneNumber" render={({ field }) => ( <FormItem> <FormLabel>Phone Number</FormLabel> <FormControl><Input placeholder="e.g., 08012345678" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                        <FormField control={form.control} name="email" render={({ field }) => ( <FormItem> <FormLabel>Email Address</FormLabel> <FormControl><Input placeholder="e.g., name@example.com" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                        <FormField control={form.control} name="village" render={({ field }) => ( <FormItem> <FormLabel>Village/Community</FormLabel> <FormControl><Input placeholder="e.g., Umuahia" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                        <FormField control={form.control} name="lga" render={({ field }) => ( <FormItem> <FormLabel>Local Government Area (LGA)</FormLabel> <FormControl><Input placeholder="e.g., Ikwuano" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                        <FormField control={form.control} name="state" render={({ field }) => ( <FormItem> <FormLabel>State</FormLabel> <FormControl><Input placeholder="e.g., Abia" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                        <FormField control={form.control} name="gender" render={({ field }) => ( <FormItem> <FormLabel>Gender</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Male" /></FormControl><FormLabel className="font-normal">Male</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Female" /></FormControl><FormLabel className="font-normal">Female</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="age" render={({ field }) => ( <FormItem> <FormLabel>Age</FormLabel> <FormControl><Input type="number" min="18" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
                     </div>
                 )}
                 {currentStep === 1 && (
-                    <div className="space-y-4">
-                        <FormField control={form.control} name="familySize" render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Household Size (number of people)</FormLabel>
-                                <FormControl><Input type="number" min="1" {...field} /></FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )} />
-                        <FormField control={form.control} name="currentFuel" render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Primary Cooking Fuel</FormLabel>
-                                <FormControl>
-                                <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-2 gap-4">
-                                    {(['Wood', 'Kerosene', 'Gas', 'Electricity', 'Other'] as const).map(fuel => (
-                                        <FormItem key={fuel} className="flex items-center space-x-3 space-y-0">
-                                            <FormControl><RadioGroupItem value={fuel} /></FormControl>
-                                            <FormLabel className="font-normal">{fuel}</FormLabel>
-                                        </FormItem>
-                                    ))}
-                                </RadioGroup>
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )} />
+                    <div className="space-y-6">
+                        <FormField control={form.control} name="householdSize" render={({ field }) => ( <FormItem> <FormLabel>How many people are in your family/household?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-2 gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="1-3" /></FormControl><FormLabel className="font-normal">1–3</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="4-6" /></FormControl><FormLabel className="font-normal">4–6</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="7-9" /></FormControl><FormLabel className="font-normal">7–9</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="10+" /></FormControl><FormLabel className="font-normal">10+</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="isPrimaryCook" render={({ field }) => ( <FormItem> <FormLabel>Are you the primary caregiver/cook/chef in your household?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-2 gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Yes" /></FormControl><FormLabel className="font-normal">Yes</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="No" /></FormControl><FormLabel className="font-normal">No</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Shared responsibility" /></FormControl><FormLabel className="font-normal">Shared responsibility</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
                     </div>
                 )}
                 {currentStep === 2 && (
-                    <FormField control={form.control} name="interestLevel" render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>How interested are you in participating in green projects?</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <FormControl><SelectTrigger><SelectValue placeholder="Select your interest level" /></SelectTrigger></FormControl>
-                                <SelectContent>
-                                    <SelectItem value="Low">Low</SelectItem>
-                                    <SelectItem value="Medium">Medium</SelectItem>
-                                    <SelectItem value="High">High</SelectItem>
-                                </SelectContent>
-                            </Select>
-                            <FormMessage />
-                        </FormItem>
-                    )} />
+                    <div className="space-y-6">
+                        <FormField control={form.control} name="cookingFrequency" render={({ field }) => ( <FormItem> <FormLabel>How often do you cook in a day?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-2 gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Once" /></FormControl><FormLabel className="font-normal">Once</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Twice" /></FormControl><FormLabel className="font-normal">Twice</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Three times" /></FormControl><FormLabel className="font-normal">Three times</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="More than three times" /></FormControl><FormLabel className="font-normal">More than three times</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="currentStove" render={({ field }) => ( <FormItem> <FormLabel>What type of stove do you currently use for cooking?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-2 gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Traditional firewood stove" /></FormControl><FormLabel className="font-normal">Traditional firewood stove</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Charcoal stove" /></FormControl><FormLabel className="font-normal">Charcoal stove</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Kerosene stove" /></FormControl><FormLabel className="font-normal">Kerosene stove</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Gas cooker" /></FormControl><FormLabel className="font-normal">Gas cooker</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Electric stove" /></FormControl><FormLabel className="font-normal">Electric stove</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Other" /></FormControl><FormLabel className="font-normal">Other</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
+                        {watchCurrentStove === 'Other' && <FormField control={form.control} name="otherStove" render={({ field }) => ( <FormItem> <FormLabel>Please specify other stove</FormLabel> <FormControl><Input placeholder="e.g., Sawdust stove" {...field} /></FormControl> <FormMessage /> </FormItem> )} />}
+                        <FormField control={form.control} name="stoveReason" render={() => (
+                            <FormItem>
+                                <FormLabel>Why do you use this stove? (tick all that apply)</FormLabel>
+                                {stoveReasons.map((item) => (
+                                    <FormField key={item.id} control={form.control} name="stoveReason" render={({ field }) => (
+                                        <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                                            <FormControl>
+                                                <Checkbox
+                                                    checked={field.value?.includes(item.label)}
+                                                    onCheckedChange={(checked) => {
+                                                        return checked
+                                                        ? field.onChange([...field.value, item.label])
+                                                        : field.onChange(field.value?.filter((value) => value !== item.label));
+                                                    }}
+                                                />
+                                            </FormControl>
+                                            <FormLabel className="font-normal">{item.label}</FormLabel>
+                                        </FormItem>
+                                     )}
+                                    />
+                                ))}
+                                <FormMessage />
+                            </FormItem>
+                        )} />
+                        {watchStoveReason.includes('Other') && <FormField control={form.control} name="otherReason" render={({ field }) => ( <FormItem> <FormLabel>Please specify other reason</FormLabel> <FormControl><Input placeholder="Your reason" {...field} /></FormControl> <FormMessage /> </FormItem> )} />}
+                    </div>
                 )}
                 {currentStep === 3 && (
+                     <div className="space-y-6">
+                        <FormField control={form.control} name="acceptGasStove" render={({ field }) => ( <FormItem> <FormLabel>If given a gas cookstove where you are required to pay ₦200 per Kg anytime you refill, would you accept it?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Yes" /></FormControl><FormLabel className="font-normal">Yes</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="No" /></FormControl><FormLabel className="font-normal">No</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Not sure" /></FormControl><FormLabel className="font-normal">Not sure</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="canAffordGasStove" render={({ field }) => ( <FormItem> <FormLabel>Without our intervention, can you afford to buy and use a gas cookstove uninterrupted all year round?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Yes" /></FormControl><FormLabel className="font-normal">Yes</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="No" /></FormControl><FormLabel className="font-normal">No</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Maybe" /></FormControl><FormLabel className="font-normal">Maybe</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="monthlyIncome" render={({ field }) => ( <FormItem> <FormLabel>How much do you Earn Monthly?</FormLabel> <FormControl><Input placeholder="e.g., ₦50,000" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
+                     </div>
+                )}
+                {currentStep === 4 && (
                      <FormField control={form.control} name="consent" render={({ field }) => (
                         <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
                             <FormControl><Checkbox checked={field.value} onCheckedChange={field.onChange} /></FormControl>
                             <div className="space-y-1 leading-none">
                                 <FormLabel>Data Consent</FormLabel>
                                 <p className="text-sm text-muted-foreground">
-                                I consent to my data being processed for project matching and shared with potential investors.
+                                I consent to my data being processed for credit assessment, project matching and shared with CarbonEx & Nicon Insurance.
                                 </p>
                                 <FormMessage />
                             </div>
@@ -212,8 +222,8 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
                 <ChevronRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button type="submit" disabled={isPending} className="bg-primary hover:bg-primary/90">
-                {isPending ? 'Submitting...' : 'Find My Projects'}
+              <Button type="submit" disabled={!form.getValues().consent || isPending} className="bg-primary hover:bg-primary/90">
+                {isPending ? 'Submitting...' : 'Submit Survey'}
               </Button>
             )}
           </CardFooter>

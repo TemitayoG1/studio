@@ -10,10 +10,19 @@ export async function getProjectSuggestions(
 
     const userProfile = `
         - Name: ${formData.name}
-        - Location: ${formData.location}
-        - Household Size: ${formData.familySize} people
-        - Current Primary Cooking Fuel: ${formData.currentFuel}
-        - Stated Interest Level in Green Projects: ${formData.interestLevel}
+        - Phone Number: ${formData.phoneNumber}
+        - Email: ${formData.email}
+        - Location: ${formData.village}, ${formData.lga}, ${formData.state}
+        - Gender: ${formData.gender}
+        - Age: ${formData.age}
+        - Household Size: ${formData.householdSize} people
+        - Is Primary Cook: ${formData.isPrimaryCook}
+        - Cooking Frequency: ${formData.cookingFrequency}
+        - Current Stove: ${formData.currentStove}
+        - Reason for Stove Choice: ${formData.stoveReason.join(', ')}
+        - Monthly Income: ${formData.monthlyIncome}
+        - Would accept gas stove at ₦200/Kg: ${formData.acceptGasStove}
+        - Can afford gas stove without intervention: ${formData.canAffordGasStove}
     `;
 
     const availableProjects = `

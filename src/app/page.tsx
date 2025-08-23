@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useTransition } from 'react';
-import { Leaf, Sun } from 'lucide-react';
+import { Leaf, Flame } from 'lucide-react';
 import { SurveyForm } from '@/components/survey-form';
 import { ProjectSuggestions } from '@/components/project-suggestions';
 import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
@@ -26,14 +26,14 @@ export default function Home() {
     <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-background pattern-bg">
       <header className="w-full max-w-2xl text-center mb-8">
         <div className="flex items-center justify-center gap-4 mb-2">
-          <Leaf className="text-primary w-10 h-10" />
+          <Flame className="text-primary w-10 h-10" />
           <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground">
-            CarbonEx Profiler
+            LPG Cookstove Adoption Survey
           </h1>
-          <Sun className="text-primary w-10 h-10" />
+          <Leaf className="text-primary w-10 h-10" />
         </div>
         <p className="text-lg text-muted-foreground">
-          Discover green projects that match your profile and preferences.
+          Pioneering a replicable, data-driven model for clean energy access in Nigeria.
         </p>
       </header>
       <main className="w-full flex-grow flex items-start justify-center">
