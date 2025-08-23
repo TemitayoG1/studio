@@ -29,8 +29,8 @@ export default function Home() {
        <div className="absolute inset-0 z-0 icon-bg"></div>
 
       <header className="w-full max-w-4xl text-center mb-12 z-10">
-        <div className="relative inline-block">
-          <div className="absolute -inset-2 bg-gradient-to-r from-green-400 to-lime-600 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+        <div className="relative inline-block group">
+          <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-primary rounded-lg blur-xl opacity-60 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
             <Card className="relative bg-background/80 backdrop-blur-sm border-primary/20 shadow-2xl shadow-green-500/10">
               <CardContent className="p-6">
                 <div className="flex items-center justify-center gap-4">
@@ -55,90 +55,107 @@ export default function Home() {
             </div>
           ) : suggestions ? (
              <>
-                <Card className="mb-8 bg-card/80 backdrop-blur-sm shadow-lg border">
-                    <CardHeader>
-                        <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">Clean Cookstove Adoption Survey</CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-base text-muted-foreground text-left space-y-2">
-                        <p>
-                            <strong>In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking.</strong> This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
-                        </p>
-                        <p>
-                           Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
-                        </p>
-                        <p>
-                            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. <strong>The two primary barriers are:</strong>
-                        </p>
-                        <ol className="list-decimal list-inside space-y-1 pl-4">
-                            <li><strong>Lack of financial inclusion</strong> – low-income households cannot afford upfront costs without access to credit.</li>
-                            <li><strong>Absence of verifiable usage and repayment data</strong> – this prevents solutions from unlocking carbon finance and long-term investment.</li>
-                        </ol>
-                        <p>
-                            Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
-                        </p>
-                        <p>
-                            <strong>CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
-                        </p>
-                    </CardContent>
-                </Card>
+                <div className="relative group mb-8">
+                     <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-accent rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                    <Card className="relative bg-card/80 backdrop-blur-sm shadow-lg border">
+                        <CardHeader>
+                            <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">Clean Cookstove Adoption Survey</CardTitle>
+                        </CardHeader>
+                        <CardContent className="text-base text-muted-foreground text-left space-y-2">
+                            <p>
+                                <strong>In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking.</strong> This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
+                            </p>
+                            <p>
+                               Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
+                            </p>
+                            <p>
+                                While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. <strong>The two primary barriers are:</strong>
+                            </p>
+                            <ol className="list-decimal list-inside space-y-1 pl-4">
+                                <li><strong>Lack of financial inclusion</strong> – low-income households cannot afford upfront costs without access to credit.</li>
+                                <li><strong>Absence of verifiable usage and repayment data</strong> – this prevents solutions from unlocking carbon finance and long-term investment.</li>
+                            </ol>
+                            <p>
+                                Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
+                            </p>
+                            <p>
+                                <strong>CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
+                            </p>
+                        </CardContent>
+                    </Card>
+                </div>
                 <ProjectSuggestions suggestions={suggestions} onReset={handleReset} />
              </>
           ) : (
             <>
-                <Card className="mb-8 bg-card/80 backdrop-blur-sm shadow-lg border">
-                    <CardHeader>
-                        <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">Clean Cookstove Adoption Survey</CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-base text-muted-foreground text-left space-y-2">
-                         <p>
-                            <strong>In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking.</strong> This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
-                        </p>
-                        <p>
-                           Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
-                        </p>
-                        <p>
-                            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. <strong>The two primary barriers are:</strong>
-                        </p>
-                        <ol className="list-decimal list-inside space-y-1 pl-4">
-                            <li><strong>Lack of financial inclusion</strong> – low-income households cannot afford upfront costs without access to credit.</li>
-                            <li><strong>Absence of verifiable usage and repayment data</strong> – this prevents solutions from unlocking carbon finance and long-term investment.</li>
-                        </ol>
-                        <p>
-                            Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
-                        </p>
-                        <p>
-                            <strong>CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
-                        </p>
-                    </CardContent>
-                </Card>
+                <div className="relative group mb-8">
+                    <div className="absolute -inset-0.5 bg-gradient-to-r from-primary to-accent rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                    <Card className="relative bg-card/80 backdrop-blur-sm shadow-lg border">
+                        <CardHeader>
+                            <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">Clean Cookstove Adoption Survey</CardTitle>
+                        </CardHeader>
+                        <CardContent className="text-base text-muted-foreground text-left space-y-2">
+                             <p>
+                                <strong>In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking.</strong> This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
+                            </p>
+                            <p>
+                               Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
+                            </p>
+                            <p>
+                                While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. <strong>The two primary barriers are:</strong>
+                            </p>
+                            <ol className="list-decimal list-inside space-y-1 pl-4">
+                                <li><strong>Lack of financial inclusion</strong> – low-income households cannot afford upfront costs without access to credit.</li>
+                                <li><strong>Absence of verifiable usage and repayment data</strong> – this prevents solutions from unlocking carbon finance and long-term investment.</li>
+                            </ol>
+                            <p>
+                                Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
+                            </p>
+                            <p>
+                                <strong>CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
+                            </p>
+                        </CardContent>
+                    </Card>
+                </div>
                 <SurveyForm onSurveyComplete={handleSurveySubmit} />
             </>
           )}
         </div>
         
         <div className="w-full max-w-3xl mt-8">
-            <Card className="bg-card/80 backdrop-blur-sm shadow-lg border">
+            <Card className="partnership-card relative overflow-hidden shadow-lg border">
                 <CardHeader>
                     <div className="flex items-center gap-3 justify-center">
                         <HeartHandshake className="h-6 w-6 text-primary"/>
-                        <CardTitle className="font-headline text-xl text-center text-foreground">In Partnership With</CardTitle>
+                        <CardTitle className="font-headline text-xl text-center text-primary-foreground">In Partnership With</CardTitle>
                     </div>
                 </CardHeader>
                 <CardContent>
                     <div className="flex justify-around items-center gap-4 text-center">
-                        <p className="font-semibold text-muted-foreground">CarbonEx</p>
-                        <p className="font-semibold text-muted-foreground">NICON Insurance</p>
-                        <p className="font-semibold text-muted-foreground">eNetworksPay Microfinance Bank</p>
+                        <p className="font-semibold text-primary-foreground/90">CarbonEx</p>
+                        <p className="font-semibold text-primary-foreground/90">NICON Insurance</p>
+                        <p className="font-semibold text-primary-foreground/90">eNetworksPay Microfinance Bank</p>
                     </div>
                 </CardContent>
             </Card>
         </div>
       </main>
       <style jsx>{`
+        @keyframes tilt {
+          0%, 100% {
+            transform: rotate(0deg);
+          }
+          50% {
+            transform: rotate(1deg);
+          }
+        }
+        .animate-tilt {
+          animation: tilt 10s infinite linear;
+        }
         .green-stream-bg {
           background: 
-            radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.4), transparent),
-            linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--primary) / 0.2) 70%, hsl(var(--primary) / 0.3) 100%);
+            radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.6), transparent),
+            linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--primary) / 0.3) 70%, hsl(var(--primary) / 0.4) 100%);
           background-attachment: fixed;
         }
         .loader {
@@ -200,9 +217,39 @@ export default function Home() {
             0% { transform: translate(-50%, -50%) rotate(0deg); }
             100% { transform: translate(-50%, -50%) rotate(-360deg); }
         }
+        .partnership-card {
+            background-color: hsl(var(--primary) / 0.8);
+            color: hsl(var(--primary-foreground));
+        }
+        .partnership-card::before, .partnership-card::after {
+            content: '';
+            position: absolute;
+            left: -50%;
+            top: -50%;
+            width: 200%;
+            height: 200%;
+            background-repeat: no-repeat;
+            animation: waves 15s linear infinite;
+        }
+
+        .partnership-card::before {
+            background-image:
+              radial-gradient(circle at 50% 50%, hsla(var(--primary-foreground), 0.1) 0%, hsla(var(--primary-foreground), 0) 50%);
+            background-position: 0 0;
+        }
+        .partnership-card::after {
+            background-image:
+              radial-gradient(circle at 50% 50%, hsla(var(--primary-foreground), 0.08) 0%, hsla(var(--primary-foreground), 0) 40%);
+            background-position: 100px 100px;
+            animation-delay: -2.5s;
+        }
+
+        @keyframes waves {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-25%, -25%); }
+        }
+
       `}</style>
     </div>
   );
 }
-
-    
