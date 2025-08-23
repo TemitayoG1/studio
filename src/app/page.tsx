@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useTransition } from 'react';
@@ -5,6 +6,7 @@ import { Leaf, Flame } from 'lucide-react';
 import { SurveyForm } from '@/components/survey-form';
 import { ProjectSuggestions } from '@/components/project-suggestions';
 import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function Home() {
   const [suggestions, setSuggestions] = useState<SuggestRelevantProjectsOutput | null>(null);
@@ -25,37 +27,17 @@ export default function Home() {
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-background pattern-bg">
       <header className="w-full max-w-4xl text-center mb-8">
-        <div className="flex items-center justify-center gap-4 mb-2">
-          <Flame className="text-primary w-10 h-10" />
-          <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground">
-            LPG Cookstove Adoption Survey
-          </h1>
-          <Leaf className="text-primary w-10 h-10" />
-        </div>
-        <div className="text-base text-muted-foreground max-w-3xl mx-auto text-left space-y-2">
-          <p>
-            In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking. This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
-          </p>
-          <p>
-            Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
-          </p>
-          <p>
-            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. The two primary barriers are:
-          </p>
-          <ol className="list-decimal list-inside space-y-1 pl-4">
-            <li>Lack of financial inclusion – low-income households cannot afford upfront costs without access to credit.</li>
-            <li>Absence of verifiable usage and repayment data – this prevents solutions from unlocking carbon finance and long-term investment.</li>
-          </ol>
-          <p>
-            Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
-          </p>
-          <p>
-            CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.
-          </p>
+        <div className="flex items-center justify-center gap-4 mb-4">
+            <Leaf className="text-primary w-12 h-12" />
+            <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground">
+                CarbonEx Profiler
+            </h1>
+            <Flame className="text-primary w-12 h-12" />
         </div>
       </header>
+
       <main className="w-full flex-grow flex items-start justify-center">
-        <div className="w-full max-w-2xl">
+        <div className="w-full max-w-3xl">
           {isPending ? (
             <div className="flex flex-col items-center justify-center text-center p-8 bg-card/80 backdrop-blur-sm rounded-lg shadow-2xl border">
               <div className="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
@@ -63,9 +45,65 @@ export default function Home() {
               <p className="text-muted-foreground">Our AI is finding the best projects for you.</p>
             </div>
           ) : suggestions ? (
-            <ProjectSuggestions suggestions={suggestions} onReset={handleReset} />
+             <>
+                <Card className="mb-8 bg-card/80 backdrop-blur-sm shadow-lg border">
+                    <CardHeader>
+                        <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">LPG Cookstove Adoption Survey</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-base text-muted-foreground text-left space-y-2">
+                        <p>
+                            In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking. This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
+                        </p>
+                        <p>
+                            Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
+                        </p>
+                        <p>
+                            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. The two primary barriers are:
+                        </p>
+                        <ol className="list-decimal list-inside space-y-1 pl-4">
+                            <li>Lack of financial inclusion – low-income households cannot afford upfront costs without access to credit.</li>
+                            <li>Absence of verifiable usage and repayment data – this prevents solutions from unlocking carbon finance and long-term investment.</li>
+                        </ol>
+                        <p>
+                            Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
+                        </p>
+                        <p>
+                            CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.
+                        </p>
+                    </CardContent>
+                </Card>
+                <ProjectSuggestions suggestions={suggestions} onReset={handleReset} />
+             </>
           ) : (
-            <SurveyForm onSurveyComplete={handleSurveySubmit} />
+            <>
+                <Card className="mb-8 bg-card/80 backdrop-blur-sm shadow-lg border">
+                    <CardHeader>
+                        <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">LPG Cookstove Adoption Survey</CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-base text-muted-foreground text-left space-y-2">
+                        <p>
+                            In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking. This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
+                        </p>
+                        <p>
+                            Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
+                        </p>
+                        <p>
+                            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. The two primary barriers are:
+                        </p>
+                        <ol className="list-decimal list-inside space-y-1 pl-4">
+                            <li>Lack of financial inclusion – low-income households cannot afford upfront costs without access to credit.</li>
+                            <li>Absence of verifiable usage and repayment data – this prevents solutions from unlocking carbon finance and long-term investment.</li>
+                        </ol>
+                        <p>
+                            Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
+                        </p>
+                        <p>
+                            CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.
+                        </p>
+                    </CardContent>
+                </Card>
+                <SurveyForm onSurveyComplete={handleSurveySubmit} />
+            </>
           )}
         </div>
       </main>
