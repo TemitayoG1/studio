@@ -25,8 +25,10 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-background green-stream-bg">
-      <header className="w-full max-w-4xl text-center mb-12">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-background green-stream-bg relative overflow-hidden">
+       <div className="absolute inset-0 z-0 icon-bg"></div>
+
+      <header className="w-full max-w-4xl text-center mb-12 z-10">
         <div className="relative inline-block">
           <div className="absolute -inset-2 bg-gradient-to-r from-green-400 to-lime-600 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
             <Card className="relative bg-background/80 backdrop-blur-sm border-primary/20 shadow-2xl shadow-green-500/10">
@@ -43,7 +45,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="w-full flex-grow flex items-start justify-center">
+      <main className="w-full flex-grow flex items-start justify-center z-10">
         <div className="w-full max-w-3xl">
           {isPending ? (
             <div className="flex flex-col items-center justify-center text-center p-8 bg-card/80 backdrop-blur-sm rounded-lg shadow-2xl border">
@@ -128,6 +130,57 @@ export default function Home() {
         @keyframes spinner {
           0% { transform: rotate(0deg); }
           100% { transform: rotate(360deg); }
+        }
+
+        .icon-bg::before, .icon-bg::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            
+        }
+
+        .icon-bg::before {
+            width: 400px;
+            height: 400px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(120 61% 34% / 0.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 4 13H2a9 9 0 0 0 9 9z"/><path d="M12 20c0-4.5 4-6.5 6-8.5s2.5-4 2.5-6S19 2 17 2s-2.5 1-4.5 4-6.5 8-6.5 12.5Z"/></svg>'),
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(120 61% 34% / 0.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine"><path d="M12 22v-4"/><path d="M12 18h.01"/><path d="m15 11-3-3-3 3"/><path d="M12 14v-3"/><path d="M16 8.8c-2.4 1.5-5.6 1.5-8 0"/><path d="M15 5.5c-2.3.9-5.1.9-7.4 0"/></svg>');
+            background-repeat: no-repeat;
+            background-size: 60px 60px, 50px 50px;
+            background-position: 10% 20%, 90% 80%;
+            animation: rotate 60s linear infinite;
+        }
+
+        .icon-bg::after {
+            width: 500px;
+            height: 500px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(120 61% 34% / 0.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout"><path d="M7 20h10"/><path d="M10 20c-.5-2.5-1.2-5-2-7-1.3-3.2-2.3-6.1-2.3-8.3 0-1.2.8-2.2 2-2.2.8 0 1.4.3 1.8.7.4.4.7.9.8 1.5.3 1.5 1.5 6 1.5 6s1.2-4.5 1.5-6c.1-.6.4-1.1.8-1.5.4-.4 1-.7 1.8-.7 1.2 0 2 .9 2 2.2 0 2.2-1 5.1-2.3 8.3-.8 2-1.5 4.5-2 7"/></svg>'),
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(120 61% 34% / 0.2)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-solar-panel"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="m18 20-4-4"/><path d="m6 12 4-4"/><path d="m12 12 4-4"/><path d="m18 12 4-4"/><path d="M6 20v-4h4"/><path d="M12 20v-4h4"/><path d="m6 12-4 4"/><path d="m12 6-4 4"/></svg>');
+            background-repeat: no-repeat;
+            background-size: 40px 40px, 70px 70px;
+            background-position: 50% 10%, 20% 90%;
+            animation: rotate-reverse 80s linear infinite;
+        }
+
+        .icon-bg {
+            background-image: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="hsl(120 61% 34% / 0.1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13H2a9 9 0 0 0 9 9z"/><path d="M12 20c0-4.5 4-6.5 6-8.5s2.5-4 2.5-6S19 2 17 2s-2.5 1-4.5 4-6.5 8-6.5 12.5Z"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="hsl(120 61% 34% / 0.1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-4"/><path d="M12 18h.01"/><path d="m15 11-3-3-3 3"/><path d="M12 14v-3"/><path d="M16 8.8c-2.4 1.5-5.6 1.5-8 0"/><path d="M15 5.5c-2.3.9-5.1.9-7.4 0"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="hsl(120 61% 34% / 0.1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c-.5-2.5-1.2-5-2-7-1.3-3.2-2.3-6.1-2.3-8.3 0-1.2.8-2.2 2-2.2.8 0 1.4.3 1.8.7.4.4.7.9.8 1.5.3 1.5 1.5 6 1.5 6s1.2-4.5 1.5-6c.1-.6.4-1.1.8-1.5.4-.4 1-.7 1.8-.7 1.2 0 2 .9 2 2.2 0 2.2-1 5.1-2.3 8.3-.8 2-1.5 4.5-2 7"/></svg>'),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="hsl(120 61% 34% / 0.1)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="m18 20-4-4"/><path d="m6 12 4-4"/><path d="m12 12 4-4"/><path d="m18 12 4-4"/><path d="M6 20v-4h4"/><path d="M12 20v-4h4"/><path d="m6 12-4 4"/><path d="m12 6-4 4"/></svg>');
+            background-repeat: no-repeat;
+            background-position: 2% 5%, 98% 8%, 5% 95%, 95% 92%;
+        }
+        
+        @keyframes rotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        @keyframes rotate-reverse {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(-360deg); }
         }
       `}</style>
     </div>
