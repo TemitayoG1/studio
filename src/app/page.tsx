@@ -32,8 +32,8 @@ export default function Home() {
           </h1>
           <Leaf className="text-primary w-10 h-10" />
         </div>
-        <p className="text-lg text-muted-foreground">
-          Pioneering a replicable, data-driven model for clean energy access in Nigeria.
+        <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+          This project pioneers a replicable, data-driven model to enhance financial inclusion and accelerate clean energy access for low-income households in Nigeria, aiming to reduce climate emissions and improve health outcomes.
         </p>
       </header>
       <main className="w-full flex-grow flex items-start justify-center">
