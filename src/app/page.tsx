@@ -24,7 +24,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-background pattern-bg">
-      <header className="w-full max-w-2xl text-center mb-8">
+      <header className="w-full max-w-4xl text-center mb-8">
         <div className="flex items-center justify-center gap-4 mb-2">
           <Flame className="text-primary w-10 h-10" />
           <h1 className="text-4xl md:text-5xl font-bold font-headline text-foreground">
@@ -32,9 +32,27 @@ export default function Home() {
           </h1>
           <Leaf className="text-primary w-10 h-10" />
         </div>
-        <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-          This project pioneers a replicable, data-driven model to enhance financial inclusion and accelerate clean energy access for low-income households in Nigeria, aiming to reduce climate emissions and improve health outcomes.
-        </p>
+        <div className="text-base text-muted-foreground max-w-3xl mx-auto text-left space-y-2">
+          <p>
+            In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking. This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
+          </p>
+          <p>
+            Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
+          </p>
+          <p>
+            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. The two primary barriers are:
+          </p>
+          <ol className="list-decimal list-inside space-y-1 pl-4">
+            <li>Lack of financial inclusion – low-income households cannot afford upfront costs without access to credit.</li>
+            <li>Absence of verifiable usage and repayment data – this prevents solutions from unlocking carbon finance and long-term investment.</li>
+          </ol>
+          <p>
+            Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
+          </p>
+          <p>
+            CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.
+          </p>
+        </div>
       </header>
       <main className="w-full flex-grow flex items-start justify-center">
         <div className="w-full max-w-2xl">
