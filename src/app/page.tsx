@@ -123,27 +123,27 @@ export default function Home() {
           )}
         </div>
         
-        <div className="w-full max-w-3xl mt-8">
+        <div className="w-full max-w-2xl mt-8">
             <Card className="partnership-card relative overflow-hidden shadow-lg border bg-white">
-                <CardHeader className="p-4">
-                    <div className="flex items-center gap-3 justify-center">
-                        <HeartHandshake className="h-6 w-6 text-primary"/>
-                        <CardTitle className="font-headline text-xl text-center text-foreground">In Partnership With</CardTitle>
+                <CardHeader className="p-2">
+                    <div className="flex items-center gap-2 justify-center">
+                        <HeartHandshake className="h-5 w-5 text-primary"/>
+                        <CardTitle className="font-headline text-lg text-center text-zinc-900">In Partnership With</CardTitle>
                     </div>
                 </CardHeader>
-                <CardContent className="p-4">
-                    <div className="flex justify-around items-start gap-4 text-center">
-                        <div className="flex flex-col items-center gap-2">
+                <CardContent className="p-3">
+                    <div className="flex justify-around items-center gap-4 text-center">
+                        <div className="flex flex-col items-center gap-1">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={80} height={32} data-ai-hint="carbon company logo" className="object-contain" />
-                            <p className="text-xs font-semibold text-foreground">CarbonEx</p>
+                            <p className="text-xs font-semibold text-zinc-900">CarbonEx</p>
                         </div>
-                         <div className="flex flex-col items-center gap-2">
+                         <div className="flex flex-col items-center gap-1">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/Screenshot%202025-08-23%2013.16.30.png?alt=media&token=4fccc0fb-3df9-4935-b96c-4da4a15615ed" alt="NICON Insurance Logo" width={80} height={32} data-ai-hint="insurance company logo" className="object-contain" />
-                            <p className="text-xs font-semibold text-foreground">NICON Insurance</p>
+                            <p className="text-xs font-semibold text-zinc-900">NICON Insurance</p>
                         </div>
-                        <div className="flex flex-col items-center gap-2">
+                        <div className="flex flex-col items-center gap-1">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-23%20at%201.05.53%20PM.jpeg?alt=media&token=14788596-f2f8-4aea-b99a-e25a02b158fa" alt="eNetworksPay Microfinance Bank Logo" width={80} height={32} data-ai-hint="epos logo" className="object-contain" />
-                            <p className="text-xs font-semibold text-foreground">eNetworksPay</p>
+                            <p className="text-xs font-semibold text-zinc-900">eNetworksPay</p>
                         </div>
                     </div>
                 </CardContent>
