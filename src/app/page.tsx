@@ -57,7 +57,7 @@ export default function Home() {
              <>
                 <Card className="mb-8 bg-card/80 backdrop-blur-sm shadow-lg border">
                     <CardHeader>
-                        <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">LPG Cookstove Adoption Survey</CardTitle>
+                        <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">Clean Cookstove Adoption Survey</CardTitle>
                     </CardHeader>
                     <CardContent className="text-base text-muted-foreground text-left space-y-2">
                         <p>
@@ -87,7 +87,7 @@ export default function Home() {
             <>
                 <Card className="mb-8 bg-card/80 backdrop-blur-sm shadow-lg border">
                     <CardHeader>
-                        <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">LPG Cookstove Adoption Survey</CardTitle>
+                        <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">Clean Cookstove Adoption Survey</CardTitle>
                     </CardHeader>
                     <CardContent className="text-base text-muted-foreground text-left space-y-2">
                          <p>
