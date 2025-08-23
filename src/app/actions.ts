@@ -56,7 +56,11 @@ export async function getProjectSuggestions(
 
 export async function getSurveySubmissions(): Promise<{ success: boolean; data?: (SurveyFormData & {id: string, submittedAt: string})[]; error?: string }> {
     try {
-        const q = query(collection(db, "surveySubmissions"), orderBy("submittedAt", "desc"));
+        const q = query(
+            collection(db, "surveySubmissions"),
+            orderBy("state", "asc"),
+            orderBy("age", "asc")
+        );
         const querySnapshot = await getDocs(q);
         const submissions = querySnapshot.docs.map(doc => {
             const data = doc.data();

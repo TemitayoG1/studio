@@ -27,7 +27,7 @@ export default async function AdminDashboard() {
                     <CardHeader>
                         <CardTitle>Survey Submissions</CardTitle>
                         <CardDescription>
-                            A total of <Badge variant="secondary">{submissions?.length ?? 0}</Badge> submissions have been recorded.
+                            A total of <Badge variant="secondary">{submissions?.length ?? 0}</Badge> submissions have been recorded. Sorted by State, then Age.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -38,10 +38,11 @@ export default async function AdminDashboard() {
                                     <TableRow>
                                         <TableHead>Submitted At</TableHead>
                                         <TableHead>Name</TableHead>
+                                        <TableHead>State</TableHead>
+                                        <TableHead>Age</TableHead>
                                         <TableHead>Email</TableHead>
                                         <TableHead>Phone</TableHead>
                                         <TableHead>Location</TableHead>
-                                        <TableHead>Age</TableHead>
                                         <TableHead>Gender</TableHead>
                                         <TableHead>Household Size</TableHead>
                                         <TableHead>Monthly Fuel Spend</TableHead>
@@ -54,10 +55,11 @@ export default async function AdminDashboard() {
                                         <TableRow key={sub.id}>
                                             <TableCell>{sub.submittedAt}</TableCell>
                                             <TableCell className="font-medium">{sub.name}</TableCell>
+                                            <TableCell>{sub.state}</TableCell>
+                                            <TableCell>{sub.age}</TableCell>
                                             <TableCell>{sub.email}</TableCell>
                                             <TableCell>{sub.phoneNumber}</TableCell>
-                                            <TableCell>{`${sub.village}, ${sub.lga}, ${sub.state}`}</TableCell>
-                                            <TableCell>{sub.age}</TableCell>
+                                            <TableCell>{`${sub.village}, ${sub.lga}`}</TableCell>
                                             <TableCell>{sub.gender}</TableCell>
                                             <TableCell>{sub.householdSize}</TableCell>
                                             <TableCell>{sub.monthlyFuelSpend}</TableCell>
@@ -67,7 +69,7 @@ export default async function AdminDashboard() {
                                     ))}
                                     {(!submissions || submissions.length === 0) && (
                                         <TableRow>
-                                            <TableCell colSpan={11} className="h-24 text-center">
+                                            <TableCell colSpan={12} className="h-24 text-center">
                                                 No submissions yet.
                                             </TableCell>
                                         </TableRow>
