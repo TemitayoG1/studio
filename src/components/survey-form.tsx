@@ -161,7 +161,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} style={{ perspective: '1200px' }} className="overflow-hidden">
-          <CardContent className="relative h-[650px]">
+          <CardContent className="relative h-[650px] p-6">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={page}
@@ -170,7 +170,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="absolute w-full h-full"
+                className="absolute w-full h-full pr-12"
                 style={{ transformOrigin: 'center' }}
               >
                 {currentStep === 0 && (
@@ -270,6 +270,8 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
     </Card>
   );
 }
+
+    
 
     
 
