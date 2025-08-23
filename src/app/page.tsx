@@ -52,23 +52,23 @@ export default function Home() {
                     </CardHeader>
                     <CardContent className="text-base text-muted-foreground text-left space-y-2">
                         <p>
-                            In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking. This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
+                            <strong>In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking.</strong> This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
                         </p>
                         <p>
-                            Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
+                           Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
                         </p>
                         <p>
-                            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. The two primary barriers are:
+                            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. <strong>The two primary barriers are:</strong>
                         </p>
                         <ol className="list-decimal list-inside space-y-1 pl-4">
-                            <li>Lack of financial inclusion – low-income households cannot afford upfront costs without access to credit.</li>
-                            <li>Absence of verifiable usage and repayment data – this prevents solutions from unlocking carbon finance and long-term investment.</li>
+                            <li><strong>Lack of financial inclusion</strong> – low-income households cannot afford upfront costs without access to credit.</li>
+                            <li><strong>Absence of verifiable usage and repayment data</strong> – this prevents solutions from unlocking carbon finance and long-term investment.</li>
                         </ol>
                         <p>
                             Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
                         </p>
                         <p>
-                            CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.
+                            <strong>CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
                         </p>
                     </CardContent>
                 </Card>
@@ -81,24 +81,24 @@ export default function Home() {
                         <CardTitle className="text-3xl font-bold font-headline text-center text-foreground">LPG Cookstove Adoption Survey</CardTitle>
                     </CardHeader>
                     <CardContent className="text-base text-muted-foreground text-left space-y-2">
-                        <p>
-                            In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking. This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
+                         <p>
+                            <strong>In Nigeria, more than 92% of the population still relies on biomass fuels such as firewood and charcoal as energy sources for daily cooking.</strong> This dependence has devastating health, environmental, and social consequences. The World Health Organization estimates that household air pollution from solid fuel use contributes to over 3.2 million deaths per year across Africa.
                         </p>
                         <p>
-                            Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
+                           Beyond the health burdens, the socioeconomic impact disproportionately affects women and girls, who lose an estimated 1.6 million person-years annually to the labour-intensive task of fuel collection. This perpetuates cycles of poverty, limits educational opportunities, and curtails women’s participation in income-generating activities.
                         </p>
                         <p>
-                            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. The two primary barriers are:
+                            While clean cooking solutions (e.g., clean stoves, LPG, and solar alternatives) have been introduced, they often fail to scale sustainably. <strong>The two primary barriers are:</strong>
                         </p>
                         <ol className="list-decimal list-inside space-y-1 pl-4">
-                            <li>Lack of financial inclusion – low-income households cannot afford upfront costs without access to credit.</li>
-                            <li>Absence of verifiable usage and repayment data – this prevents solutions from unlocking carbon finance and long-term investment.</li>
+                            <li><strong>Lack of financial inclusion</strong> – low-income households cannot afford upfront costs without access to credit.</li>
+                            <li><strong>Absence of verifiable usage and repayment data</strong> – this prevents solutions from unlocking carbon finance and long-term investment.</li>
                         </ol>
                         <p>
                             Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
                         </p>
                         <p>
-                            CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.
+                            <strong>CarbonEx and Nicon Insurance, seeks to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
                         </p>
                     </CardContent>
                 </Card>
