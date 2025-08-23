@@ -11,7 +11,7 @@ export function middleware(request: NextRequest) {
     if (basicAuth) {
       const authValue = basicAuth.split(' ')[1];
       const [user, pwd] = atob(authValue).split(':');
-      if (user === 'admin' && pwd === process.env.ADMIN_PASSWORD) {
+      if (user === 'admin@carbonex.com' && pwd === process.env.ADMIN_PASSWORD) {
         return NextResponse.next();
       }
     }
