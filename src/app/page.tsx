@@ -25,7 +25,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-background pattern-bg">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-background green-stream-bg">
       <header className="w-full max-w-4xl text-center mb-12">
         <div className="relative inline-block">
           <div className="absolute -inset-2 bg-gradient-to-r from-green-400 to-lime-600 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
@@ -115,9 +115,11 @@ export default function Home() {
         </div>
       </main>
       <style jsx>{`
-        .pattern-bg {
-          background-image: radial-gradient(hsl(var(--primary) / 0.05)) 1px, transparent 1px);
-          background-size: 16px 16px;
+        .green-stream-bg {
+          background: 
+            radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.3), transparent),
+            linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--primary) / 0.1) 70%, hsl(var(--primary) / 0.2) 100%);
+          background-attachment: fixed;
         }
         .loader {
           border-top-color: hsl(var(--primary));
