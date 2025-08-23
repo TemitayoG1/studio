@@ -161,7 +161,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} style={{ perspective: '1200px' }} className="overflow-hidden">
-          <CardContent className="relative h-[650px] p-6">
+          <CardContent className="relative h-[700px] p-6">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={page}
