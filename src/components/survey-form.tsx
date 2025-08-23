@@ -146,7 +146,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
   const progress = ((currentStep + 1) / totalSteps) * 100;
 
   return (
-    <Card className="w-full shadow-2xl border-border/60 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-50 transition-all duration-500 ease-in-out">
+    <Card className="w-full shadow-2xl border-border/60 bg-white text-zinc-900 transition-all duration-500 ease-in-out">
       <CardHeader>
         <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-3">
