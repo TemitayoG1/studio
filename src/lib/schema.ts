@@ -25,6 +25,7 @@ export const formSchema = z.object({
     
     acceptGasStove: z.enum(['Yes', 'No', 'Not sure']),
     canAffordGasStove: z.enum(['Yes', 'No', 'Maybe']),
+    monthlyFuelSpend: z.string().min(1, { message: 'This field is required.' }),
     monthlyIncome: z.string().min(1, { message: 'Monthly income is required.' }),
     
     consent: z.boolean().refine((val) => val === true, {

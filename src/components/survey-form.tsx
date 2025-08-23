@@ -23,7 +23,7 @@ const steps = [
   { id: 'Step 1', name: 'Personal Details', fields: ['name', 'phoneNumber', 'email', 'village', 'lga', 'state', 'gender', 'age'], icon: <User className="h-6 w-6" /> },
   { id: 'Step 2', name: 'Household Information', fields: ['householdSize', 'isPrimaryCook'], icon: <Home className="h-6 w-6" /> },
   { id: 'Step 3', name: 'Cooking Habits & Stove Use', fields: ['cookingFrequency', 'currentStove', 'otherStove', 'stoveReason', 'otherReason'], icon: <CookingPot className="h-6 w-6" /> },
-  { id: 'Step 4', name: 'Adoption & Affordability', fields: ['acceptGasStove', 'canAffordGasStove', 'monthlyIncome'], icon: <Wallet className="h-6 w-6" /> },
+  { id: 'Step 4', name: 'Adoption & Affordability', fields: ['acceptGasStove', 'canAffordGasStove', 'monthlyFuelSpend', 'monthlyIncome'], icon: <Wallet className="h-6 w-6" /> },
   { id: 'Step 5', name: 'Consent & Submit', fields: ['consent'], icon: <Check className="h-6 w-6" /> },
 ];
 
@@ -100,6 +100,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
       otherReason: '',
       acceptGasStove: 'Yes',
       canAffordGasStove: 'No',
+      monthlyFuelSpend: '',
       monthlyIncome: '',
       consent: false,
     },
@@ -226,6 +227,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
                      <div className="space-y-6">
                         <FormField control={form.control} name="acceptGasStove" render={({ field }) => ( <FormItem> <FormLabel>If given a gas cookstove where you are required to pay ₦200 per Kg anytime you refill, would you accept it?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Yes" /></FormControl><FormLabel className="font-normal">Yes</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="No" /></FormControl><FormLabel className="font-normal">No</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Not sure" /></FormControl><FormLabel className="font-normal">Not sure</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
                         <FormField control={form.control} name="canAffordGasStove" render={({ field }) => ( <FormItem> <FormLabel>Without our intervention, can you afford to buy and use a gas cookstove uninterrupted all year round?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Yes" /></FormControl><FormLabel className="font-normal">Yes</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="No" /></FormControl><FormLabel className="font-normal">No</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Maybe" /></FormControl><FormLabel className="font-normal">Maybe</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="monthlyFuelSpend" render={({ field }) => ( <FormItem> <FormLabel>How much do you currently spend on buying charcoal or firewood to cook your food in a whole month?</FormLabel> <FormControl><Input placeholder="e.g., ₦5,000" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
                         <FormField control={form.control} name="monthlyIncome" render={({ field }) => ( <FormItem> <FormLabel>How much do you Earn Monthly?</FormLabel> <FormControl><Input placeholder="e.g., ₦50,000" {...field} /></FormControl> <FormMessage /> </FormItem> )} />
                      </div>
                 )}

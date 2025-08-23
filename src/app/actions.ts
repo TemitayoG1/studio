@@ -22,6 +22,7 @@ export async function getProjectSuggestions(
         - Cooking Frequency: ${formData.cookingFrequency}
         - Current Stove: ${formData.currentStove}
         - Reason for Stove Choice: ${formData.stoveReason.join(', ')}
+        - Monthly Spending on Fuel: ${formData.monthlyFuelSpend}
         - Monthly Income: ${formData.monthlyIncome}
         - Would accept gas stove at ₦200/Kg: ${formData.acceptGasStove}
         - Can afford gas stove without intervention: ${formData.canAffordGasStove}

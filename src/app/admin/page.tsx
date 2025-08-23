@@ -44,6 +44,7 @@ export default async function AdminDashboard() {
                                         <TableHead>Age</TableHead>
                                         <TableHead>Gender</TableHead>
                                         <TableHead>Household Size</TableHead>
+                                        <TableHead>Monthly Fuel Spend</TableHead>
                                         <TableHead>Monthly Income</TableHead>
                                         <TableHead>Current Stove</TableHead>
                                     </TableRow>
@@ -59,13 +60,14 @@ export default async function AdminDashboard() {
                                             <TableCell>{sub.age}</TableCell>
                                             <TableCell>{sub.gender}</TableCell>
                                             <TableCell>{sub.householdSize}</TableCell>
+                                            <TableCell>{sub.monthlyFuelSpend}</TableCell>
                                             <TableCell>{sub.monthlyIncome}</TableCell>
                                             <TableCell>{sub.currentStove === 'Other' ? sub.otherStove : sub.currentStove}</TableCell>
                                         </TableRow>
                                     ))}
                                     {(!submissions || submissions.length === 0) && (
                                         <TableRow>
-                                            <TableCell colSpan={10} className="h-24 text-center">
+                                            <TableCell colSpan={11} className="h-24 text-center">
                                                 No submissions yet.
                                             </TableCell>
                                         </TableRow>
