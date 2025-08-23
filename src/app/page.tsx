@@ -155,8 +155,8 @@ export default function Home() {
         }
         .green-stream-bg {
           background: 
-            radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.8), transparent),
-            linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--primary) / 0.4) 70%, hsl(var(--primary) / 0.5) 100%);
+            radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.9), transparent),
+            linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--primary) / 0.5) 70%, hsl(var(--primary) / 0.6) 100%);
           background-attachment: fixed;
         }
         .loader {
