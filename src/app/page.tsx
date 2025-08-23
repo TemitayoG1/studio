@@ -125,13 +125,13 @@ export default function Home() {
         
         <div className="w-full max-w-3xl mt-8">
             <Card className="partnership-card relative overflow-hidden shadow-lg border bg-white">
-                <CardHeader>
+                <CardHeader className="p-4">
                     <div className="flex items-center gap-3 justify-center">
                         <HeartHandshake className="h-6 w-6 text-primary"/>
                         <CardTitle className="font-headline text-xl text-center text-foreground">In Partnership With</CardTitle>
                     </div>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-4">
                     <div className="flex justify-around items-start gap-4 text-center">
                         <div className="flex flex-col items-center gap-2">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={80} height={32} data-ai-hint="carbon company logo" className="object-contain" />
@@ -232,4 +232,5 @@ export default function Home() {
     </div>
   );
 }
+
 
