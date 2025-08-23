@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useTransition } from 'react';
+import Image from 'next/image';
 import { Leaf, Flame, HeartHandshake } from 'lucide-react';
 import { SurveyForm } from '@/components/survey-form';
 import { ProjectSuggestions } from '@/components/project-suggestions';
@@ -133,7 +134,7 @@ export default function Home() {
                 <CardContent>
                     <div className="flex justify-around items-center gap-4 text-center">
                         <p className="font-semibold text-primary-foreground/90">CarbonEx</p>
-                        <p className="font-semibold text-primary-foreground/90">NICON Insurance</p>
+                        <Image src="https://placehold.co/150x50.png" alt="NICON Insurance Logo" width={120} height={40} data-ai-hint="insurance company logo" />
                         <p className="font-semibold text-primary-foreground/90">eNetworksPay Microfinance Bank</p>
                     </div>
                 </CardContent>
@@ -154,8 +155,8 @@ export default function Home() {
         }
         .green-stream-bg {
           background: 
-            radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.6), transparent),
-            linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--primary) / 0.3) 70%, hsl(var(--primary) / 0.4) 100%);
+            radial-gradient(ellipse 80% 50% at 50% -20%, hsl(var(--primary) / 0.8), transparent),
+            linear-gradient(to bottom, hsl(var(--background)) 0%, hsl(var(--primary) / 0.4) 70%, hsl(var(--primary) / 0.5) 100%);
           background-attachment: fixed;
         }
         .loader {
@@ -253,3 +254,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
