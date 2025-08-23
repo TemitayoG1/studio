@@ -2,7 +2,9 @@
 "use server";
 
 import { suggestRelevantProjects, type SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
+import { db } from '@/lib/firebase';
 import type { SurveyFormData } from '@/lib/schema';
+import { collection, addDoc, getDocs, query, orderBy, Timestamp } from "firebase/firestore";
 
 export async function getProjectSuggestions(
     formData: SurveyFormData
@@ -33,13 +35,39 @@ export async function getProjectSuggestions(
     `;
 
     try {
+        // Store the submission in Firestore
+        await addDoc(collection(db, "surveySubmissions"), {
+            ...formData,
+            submittedAt: Timestamp.now(),
+        });
+
         const result = await suggestRelevantProjects({
             userProfile,
             availableProjects,
         });
         return { success: true, data: result };
     } catch (error) {
-        console.error("AI flow error:", error);
-        return { success: false, error: 'Failed to get suggestions from AI.' };
+        console.error("AI flow or DB error:", error);
+        return { success: false, error: 'Failed to get suggestions from AI or save submission.' };
+    }
+}
+
+
+export async function getSurveySubmissions(): Promise<{ success: boolean; data?: (SurveyFormData & {id: string, submittedAt: string})[]; error?: string }> {
+    try {
+        const q = query(collection(db, "surveySubmissions"), orderBy("submittedAt", "desc"));
+        const querySnapshot = await getDocs(q);
+        const submissions = querySnapshot.docs.map(doc => {
+            const data = doc.data();
+            return {
+                id: doc.id,
+                ...data,
+                submittedAt: (data.submittedAt as Timestamp).toDate().toLocaleString(),
+            } as (SurveyFormData & {id: string, submittedAt: string});
+        });
+        return { success: true, data: submissions };
+    } catch (error) {
+        console.error("Firestore error:", error);
+        return { success: false, error: 'Failed to fetch survey submissions.' };
     }
 }
