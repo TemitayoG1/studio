@@ -26,13 +26,20 @@ export default function Home() {
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-background pattern-bg">
-      <header className="w-full max-w-4xl text-center mb-8">
-        <div className="flex items-center justify-center gap-4 mb-4">
-            <Leaf className="text-primary w-12 h-12" />
-            <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground">
-                CarbonEx Profiler
-            </h1>
-            <Flame className="text-primary w-12 h-12" />
+      <header className="w-full max-w-4xl text-center mb-12">
+        <div className="relative inline-block">
+          <div className="absolute -inset-2 bg-gradient-to-r from-green-400 to-lime-600 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+            <Card className="relative bg-background/80 backdrop-blur-sm border-primary/20 shadow-2xl shadow-green-500/10">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-center gap-4">
+                  <Leaf className="text-primary w-12 h-12" />
+                  <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground">
+                      CarbonEx Profiler
+                  </h1>
+                  <Flame className="text-primary w-12 h-12" />
+                </div>
+              </CardContent>
+            </Card>
         </div>
       </header>
 
