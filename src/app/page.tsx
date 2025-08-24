@@ -29,17 +29,16 @@ export default function Home() {
     <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 bg-background relative overflow-hidden">
        <div className="absolute inset-0 z-0"></div>
 
-      <header className="w-full max-w-4xl text-center mb-12 z-10">
+      <header className="w-full max-w-4xl text-center mb-12 z-10 p-4 sm:p-0">
         <div className="relative inline-block group">
           <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-primary rounded-lg blur-xl opacity-60 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
             <Card className="relative bg-background/80 backdrop-blur-sm border-primary/20 shadow-2xl shadow-green-500/10">
               <CardContent className="p-6">
                 <div className="flex items-center justify-center gap-4">
-                  <Leaf className="text-primary w-12 h-12" />
+                  <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={64} height={64} data-ai-hint="carbon company logo" className="object-contain h-12 w-auto" />
                   <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground">
                       CarbonEx Profiler
                   </h1>
-                  <Flame className="text-primary w-12 h-12" />
                 </div>
               </CardContent>
             </Card>
@@ -133,10 +132,6 @@ export default function Home() {
                 </CardHeader>
                 <CardContent className="p-3">
                     <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-2 sm:gap-x-6 gap-y-4 place-items-center text-center">
-                        <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={48} height={20} data-ai-hint="carbon company logo" className="object-contain h-5 w-auto sm:h-5" />
-                            <p className="text-xs font-semibold text-zinc-900">CarbonEx</p>
-                        </div>
                          <div className="flex flex-col items-center gap-1">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/Screenshot%202025-08-23%2013.16.30.png?alt=media&token=4fccc0fb-3df9-4935-b96c-4da4a15615ed" alt="NICON Insurance Logo" width={48} height={20} data-ai-hint="insurance company logo" className="object-contain h-5 w-auto sm:h-5" />
                             <p className="text-xs font-semibold text-zinc-900">NICON Insurance</p>
