@@ -113,7 +113,7 @@ export default function Home() {
                                 Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
                             </p>
                             <p>
-                                <strong>CarbonEx, Nicon Insurance, and eNetworksPay Microfinance Bank, seek to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
+                                <strong>CarbonEx, NICON Insurance, and eNetworksPay Microfinance Bank, seek to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
                             </p>
                         </CardContent>
                     </Card>
@@ -131,46 +131,46 @@ export default function Home() {
                         <CardTitle className="font-headline text-lg text-center text-zinc-900">In Partnership With</CardTitle>
                     </div>
                 </CardHeader>
-                <CardContent className="p-4">
-                    <div className="grid grid-cols-3 md:grid-cols-5 gap-x-8 gap-y-4 place-items-center text-center">
+                <CardContent className="p-3">
+                    <div className="grid grid-cols-5 gap-x-6 gap-y-3 place-items-center text-center">
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={60} height={24} data-ai-hint="carbon company logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={48} height={20} data-ai-hint="carbon company logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">CarbonEx</p>
                         </div>
                          <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/Screenshot%202025-08-23%2013.16.30.png?alt=media&token=4fccc0fb-3df9-4935-b96c-4da4a15615ed" alt="NICON Insurance Logo" width={60} height={24} data-ai-hint="insurance company logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/Screenshot%202025-08-23%2013.16.30.png?alt=media&token=4fccc0fb-3df9-4935-b96c-4da4a15615ed" alt="NICON Insurance Logo" width={48} height={20} data-ai-hint="insurance company logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">NICON Insurance</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-23%20at%201.05.53%20PM.jpeg?alt=media&token=14788596-f2f8-4aea-b99a-e25a02b158fa" alt="eNetworksPay Microfinance Bank Logo" width={60} height={24} data-ai-hint="epos logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-23%20at%201.05.53%20PM.jpeg?alt=media&token=14788596-f2f8-4aea-b99a-e25a02b158fa" alt="eNetworksPay Microfinance Bank Logo" width={48} height={20} data-ai-hint="epos logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">eNetworksPay</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.30.52%20PM.jpeg?alt=media&token=361e2c78-3642-428d-a538-9bab4e00d44a" alt="AUSTInspire Hub Logo" width={60} height={24} data-ai-hint="hub logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.30.52%20PM.jpeg?alt=media&token=361e2c78-3642-428d-a538-9bab4e00d44a" alt="AUSTInspire Hub Logo" width={48} height={20} data-ai-hint="hub logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">AUSTInspire Hub</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.23.47%20PM.jpeg?alt=media&token=127869f0-9161-47fe-8a19-375729479b05" alt="NBBTF Logo" width={60} height={24} data-ai-hint="organization logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.23.47%20PM.jpeg?alt=media&token=127869f0-9161-47fe-8a19-375729479b05" alt="NBBTF Logo" width={48} height={20} data-ai-hint="organization logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">NBBTF</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.21.05%20PM.jpeg?alt=media&token=649b88ab-e21c-48b8-a208-feb58a9986d1" alt="Abuja Enterprise Agency Logo" width={60} height={24} data-ai-hint="agency logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.21.05%20PM.jpeg?alt=media&token=649b88ab-e21c-48b8-a208-feb58a9986d1" alt="Abuja Enterprise Agency Logo" width={48} height={20} data-ai-hint="agency logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">Abuja Enterprise Agency</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.13.41%20PM.jpeg?alt=media&token=bba2e33b-9e10-4150-89fd-4dd96ed6b534" alt="GS_MECD Methodology Logo" width={60} height={24} data-ai-hint="methodology logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.13.41%20PM.jpeg?alt=media&token=bba2e33b-9e10-4150-89fd-4dd96ed6b534" alt="GS_MECD Methodology Logo" width={48} height={20} data-ai-hint="methodology logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">GS_MECD Methodology</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.09.59%20PM.jpeg?alt=media&token=b4f3aaea-fe29-4874-a7d4-e678f04d52b2" alt="ACCI Logo" width={60} height={24} data-ai-hint="chamber of commerce logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.09.59%20PM.jpeg?alt=media&token=b4f3aaea-fe29-4874-a7d4-e678f04d52b2" alt="ACCI Logo" width={48} height={20} data-ai-hint="chamber of commerce logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">ACCI</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%203.59.15%20PM.jpeg?alt=media&token=e592f9d1-7969-4c06-aa3a-18c2c2a2da82" alt="Global Sustainable Futures Logo" width={60} height={24} data-ai-hint="sustainability logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%203.59.15%20PM.jpeg?alt=media&token=e592f9d1-7969-4c06-aa3a-18c2c2a2da82" alt="Global Sustainable Futures Logo" width={48} height={20} data-ai-hint="sustainability logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">Global Sustainable Futures</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%203.59.15%20PM%20(1).jpeg?alt=media&token=8c1b71da-df99-4003-a1aa-342b9131fed9" alt="Hutzpa Logo" width={60} height={24} data-ai-hint="company logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%203.59.15%20PM%20(1).jpeg?alt=media&token=8c1b71da-df99-4003-a1aa-342b9131fed9" alt="Hutzpa Logo" width={48} height={20} data-ai-hint="company logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">Hutzpa</p>
                         </div>
                     </div>
