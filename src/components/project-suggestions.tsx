@@ -3,11 +3,9 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sprout, Lightbulb, RefreshCw, FileText } from 'lucide-react';
+import { Sprout, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Badge } from '@/components/ui/badge';
 import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
 
 type ProjectSuggestionsProps = {
@@ -51,21 +49,6 @@ export function ProjectSuggestions({ suggestions, onReset }: ProjectSuggestionsP
             ))}
           </div>
 
-          <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="item-1">
-              <AccordionTrigger>
-                <div className="flex items-center gap-2 font-semibold">
-                    <Lightbulb className="h-5 w-5 text-primary"/>
-                    Why these suggestions?
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="prose prose-sm dark:prose-invert text-muted-foreground">
-                {suggestions.reasoning.split('\n').map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
         </CardContent>
         <CardFooter>
           <Button onClick={onReset} variant="outline" className="w-full">

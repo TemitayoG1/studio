@@ -30,9 +30,6 @@ export async function getProjectSuggestions(
 
     const availableProjects = `
         1. Clean Cookstove Initiative: Provides efficient cookstoves that burn fuel more cleanly and efficiently. Ideal for families in rural or developing areas currently using traditional stoves or open fires. Reduces indoor air pollution and deforestation.
-        2. Reforestation Program: Involves planting native trees in degraded areas to restore ecosystems, improve biodiversity, and combat climate change by sequestering carbon. Suitable for environmentally-conscious individuals and communities.
-        3. Solar Lighting Project: Distributes solar-powered lanterns to off-grid communities, replacing dangerous and polluting kerosene lamps. Improves safety and allows children to study after dark.
-        4. Water Purification Project: Implements simple, effective water filtration systems in communities with limited access to clean drinking water, reducing waterborne diseases.
     `;
 
     try {
