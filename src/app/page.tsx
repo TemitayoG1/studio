@@ -27,7 +27,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-background relative overflow-hidden">
-       <div className="absolute inset-0 z-0 icon-bg"></div>
+       <div className="absolute inset-0 z-0"></div>
 
       <header className="w-full max-w-4xl text-center mb-12 z-10">
         <div className="relative inline-block group">
@@ -123,7 +123,7 @@ export default function Home() {
           )}
         </div>
         
-        <div className="w-full max-w-2xl mt-8">
+        <div className="w-full max-w-4xl mt-8">
             <Card className="partnership-card relative overflow-hidden shadow-lg border bg-white">
                 <CardHeader className="p-2">
                     <div className="flex items-center gap-2 justify-center">
@@ -131,19 +131,47 @@ export default function Home() {
                         <CardTitle className="font-headline text-lg text-center text-zinc-900">In Partnership With</CardTitle>
                     </div>
                 </CardHeader>
-                <CardContent className="p-3">
-                    <div className="flex justify-around items-center gap-4 text-center">
+                <CardContent className="p-4">
+                    <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-center">
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={80} height={32} data-ai-hint="carbon company logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={60} height={24} data-ai-hint="carbon company logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">CarbonEx</p>
                         </div>
                          <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/Screenshot%202025-08-23%2013.16.30.png?alt=media&token=4fccc0fb-3df9-4935-b96c-4da4a15615ed" alt="NICON Insurance Logo" width={80} height={32} data-ai-hint="insurance company logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/Screenshot%202025-08-23%2013.16.30.png?alt=media&token=4fccc0fb-3df9-4935-b96c-4da4a15615ed" alt="NICON Insurance Logo" width={60} height={24} data-ai-hint="insurance company logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">NICON Insurance</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-23%20at%201.05.53%20PM.jpeg?alt=media&token=14788596-f2f8-4aea-b99a-e25a02b158fa" alt="eNetworksPay Microfinance Bank Logo" width={80} height={32} data-ai-hint="epos logo" className="object-contain" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-23%20at%201.05.53%20PM.jpeg?alt=media&token=14788596-f2f8-4aea-b99a-e25a02b158fa" alt="eNetworksPay Microfinance Bank Logo" width={60} height={24} data-ai-hint="epos logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">eNetworksPay</p>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.30.52%20PM.jpeg?alt=media&token=361e2c78-3642-428d-a538-9bab4e00d44a" alt="AUSTInspire Hub Logo" width={60} height={24} data-ai-hint="hub logo" className="object-contain" />
+                            <p className="text-xs font-semibold text-zinc-900">AUSTInspire Hub</p>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.23.47%20PM.jpeg?alt=media&token=127869f0-9161-47fe-8a19-375729479b05" alt="NBBTF Logo" width={60} height={24} data-ai-hint="organization logo" className="object-contain" />
+                            <p className="text-xs font-semibold text-zinc-900">NBBTF</p>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.21.05%20PM.jpeg?alt=media&token=649b88ab-e21c-48b8-a208-feb58a9986d1" alt="Abuja Enterprise Agency Logo" width={60} height={24} data-ai-hint="agency logo" className="object-contain" />
+                            <p className="text-xs font-semibold text-zinc-900">Abuja Enterprise Agency</p>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.13.41%20PM.jpeg?alt=media&token=bba2e33b-9e10-4150-89fd-4dd96ed6b534" alt="GS_MECD Methodology Logo" width={60} height={24} data-ai-hint="methodology logo" className="object-contain" />
+                            <p className="text-xs font-semibold text-zinc-900">GS_MECD Methodology</p>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%204.09.59%20PM.jpeg?alt=media&token=b4f3aaea-fe29-4874-a7d4-e678f04d52b2" alt="ACCI Logo" width={60} height={24} data-ai-hint="chamber of commerce logo" className="object-contain" />
+                            <p className="text-xs font-semibold text-zinc-900">ACCI</p>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%203.59.15%20PM.jpeg?alt=media&token=e592f9d1-7969-4c06-aa3a-18c2c2a2da82" alt="Global Sustainable Futures Logo" width={60} height={24} data-ai-hint="sustainability logo" className="object-contain" />
+                            <p className="text-xs font-semibold text-zinc-900">Global Sustainable Futures</p>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%203.59.15%20PM%20(1).jpeg?alt=media&token=8c1b71da-df99-4003-a1aa-342b9131fed9" alt="Hutzpa Logo" width={60} height={24} data-ai-hint="company logo" className="object-contain" />
+                            <p className="text-xs font-semibold text-zinc-900">Hutzpa</p>
                         </div>
                     </div>
                 </CardContent>
@@ -170,70 +198,7 @@ export default function Home() {
           0% { transform: rotate(0deg); }
           100% { transform: rotate(360deg); }
         }
-
-        .icon-bg::before, .icon-bg::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            border-radius: 50%;
-            
-        }
-
-        .icon-bg::before {
-            width: 400px;
-            height: 400px;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--foreground))" stroke-opacity="0.1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf"><path d="M11 20A7 7 0 0 1 4 13H2a9 9 0 0 0 9 9z"/><path d="M12 20c0-4.5 4-6.5 6-8.5s2.5-4 2.5-6S19 2 17 2s-2.5 1-4.5 4-6.5 8-6.5 12.5Z"/></svg>'),
-                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--foreground))" stroke-opacity="0.1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tree-pine"><path d="M12 22v-4"/><path d="M12 18h.01"/><path d="m15 11-3-3-3 3"/><path d="M12 14v-3"/><path d="M16 8.8c-2.4 1.5-5.6 1.5-8 0"/><path d="M15 5.5c-2.3.9-5.1.9-7.4 0"/></svg>');
-            background-repeat: no-repeat;
-            background-size: 60px 60px, 50px 50px;
-            background-position: 10% 20%, 90% 80%;
-            animation: rotate 60s linear infinite;
-        }
-
-        .icon-bg::after {
-            width: 500px;
-            height: 500px;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--foreground))" stroke-opacity="0.1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout"><path d="M7 20h10"/><path d="M10 20c-.5-2.5-1.2-5-2-7-1.3-3.2-2.3-6.1-2.3-8.3 0-1.2.8-2.2 2-2.2.8 0 1.4.3 1.8.7.4.4.7.9.8 1.5.3 1.5 1.5 6 1.5 6s1.2-4.5 1.5-6c.1-.6.4-1.1.8-1.5.4-.4 1-.7 1.8-.7 1.2 0 2 .9 2 2.2 0 2.2-1 5.1-2.3 8.3-.8 2-1.5 4.5-2 7"/></svg>'),
-                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--foreground))" stroke-opacity="0.1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-solar-panel"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="m18 20-4-4"/><path d="m6 12 4-4"/><path d="m12 12 4-4"/><path d="m18 12 4-4"/><path d="M6 20v-4h4"/><path d="M12 20v-4h4"/><path d="m6 12-4 4"/><path d="m12 6-4 4"/></svg>');
-            background-repeat: no-repeat;
-            background-size: 40px 40px, 70px 70px;
-            background-position: 50% 10%, 20% 90%;
-            animation: rotate-reverse 80s linear infinite;
-        }
-
-        .icon-bg {
-            background-image: 
-                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--foreground))" stroke-opacity="0.05" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13H2a9 9 0 0 0 9 9z"/><path d="M12 20c0-4.5 4-6.5 6-8.5s2.5-4 2.5-6S19 2 17 2s-2.5 1-4.5 4-6.5 8-6.5 12.5Z"/></svg>'),
-                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--foreground))" stroke-opacity="0.05" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-4"/><path d="M12 18h.01"/><path d="m15 11-3-3-3 3"/><path d="M12 14v-3"/><path d="M16 8.8c-2.4 1.5-5.6 1.5-8 0"/><path d="M15 5.5c-2.3.9-5.1.9-7.4 0"/></svg>'),
-                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--foreground))" stroke-opacity="0.05" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c-.5-2.5-1.2-5-2-7-1.3-3.2-2.3-6.1-2.3-8.3 0-1.2.8-2.2 2-2.2.8 0 1.4.3 1.8.7.4.4.7.9.8 1.5.3 1.5 1.5 6 1.5 6s1.2-4.5 1.5-6c.1-.6.4-1.1.8-1.5.4-.4 1-.7 1.8-.7 1.2 0 2 .9 2 2.2 0 2.2-1 5.1-2.3 8.3-.8 2-1.5 4.5-2 7"/></svg>'),
-                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--foreground))" stroke-opacity="0.05" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="m18 20-4-4"/><path d="m6 12 4-4"/><path d="m12 12 4-4"/><path d="m18 12 4-4"/><path d="M6 20v-4h4"/><path d="M12 20v-4h4"/><path d="m6 12-4 4"/><path d="m12 6-4 4"/></svg>');
-            background-repeat: no-repeat;
-            background-position: 2% 5%, 98% 8%, 5% 95%, 95% 92%;
-        }
-        
-        @keyframes rotate {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-        @keyframes rotate-reverse {
-            0% { transform: translate(-50%, -50%) rotate(0deg); }
-            100% { transform: translate(-50%, -50%) rotate(-360deg); }
-        }
-        .partnership-card {
-            background-color: hsl(var(--card));
-        }
-        .partnership-card .text-primary-foreground {
-            color: hsl(var(--card-foreground));
-        }
-
       `}</style>
     </div>
   );
 }
-
-
-    
-
-    
