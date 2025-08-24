@@ -257,7 +257,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
           </CardContent>
 
           <CardFooter className="justify-between">
-            <Button type="button" variant="outline" onClick={handlePrevious} disabled={currentStep === 0 || isPending}>
+            <Button type="button" variant="secondary" onClick={handlePrevious} disabled={currentStep === 0 || isPending}>
               <ChevronLeft className="h-4 w-4" />
               Previous
             </Button>
@@ -284,3 +284,6 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
 
     
 
+
+
+    
