@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState, useTransition } from 'react';
+import React, { useState, useTransition, useRef, useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -79,6 +79,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
   const [[page, direction], setPage] = useState([0, 0]);
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
+  const cardRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<SurveyFormData>({
     resolver: zodResolver(formSchema),
@@ -105,6 +106,12 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
       consent: false,
     },
   });
+  
+  useEffect(() => {
+    if (cardRef.current) {
+      cardRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [page]);
 
   const { trigger, watch } = form;
   const watchCurrentStove = watch('currentStove');
@@ -146,7 +153,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
   const progress = ((currentStep + 1) / totalSteps) * 100;
 
   return (
-    <Card className="w-full shadow-2xl border-border/60 bg-white text-zinc-900 transition-all duration-500 ease-in-out">
+    <Card ref={cardRef} className="w-full shadow-2xl border-border/60 bg-white text-zinc-900 transition-all duration-500 ease-in-out">
       <CardHeader>
         <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-3">
@@ -276,3 +283,4 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
     
 
     
+
