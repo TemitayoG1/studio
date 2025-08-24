@@ -8,14 +8,28 @@ import { SurveyForm } from '@/components/survey-form';
 import { ProjectSuggestions } from '@/components/project-suggestions';
 import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { getProjectSuggestions } from './actions';
+import { type SurveyFormData } from '@/lib/schema';
+import { useToast } from '@/hooks/use-toast';
+
 
 export default function Home() {
   const [suggestions, setSuggestions] = useState<SuggestRelevantProjectsOutput | null>(null);
   const [isPending, startTransition] = useTransition();
+  const { toast } = useToast();
 
-  const handleSurveySubmit = (newSuggestions: SuggestRelevantProjectsOutput) => {
-    startTransition(() => {
-      setSuggestions(newSuggestions);
+  const handleSurveySubmit = (data: SurveyFormData) => {
+    startTransition(async () => {
+      const result = await getProjectSuggestions(data);
+      if (result.success && result.data) {
+        setSuggestions(result.data);
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Submission Failed",
+          description: result.error || "An unknown error occurred.",
+        });
+      }
     });
   };
 
@@ -119,7 +133,7 @@ export default function Home() {
                         </CardContent>
                     </Card>
                 </div>
-                <SurveyForm onSurveyComplete={handleSurveySubmit} />
+                <SurveyForm isSubmitting={isPending} onSurveySubmit={handleSurveySubmit} />
             </>
           )}
         </div>

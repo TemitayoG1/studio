@@ -14,10 +14,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { useToast } from '@/hooks/use-toast';
-import { getProjectSuggestions } from '@/app/actions';
 import { formSchema, type SurveyFormData } from '@/lib/schema';
-import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
 
 const steps = [
   { id: 'Step 1', name: 'Personal Details', fields: ['name', 'phoneNumber', 'email', 'village', 'lga', 'state', 'gender', 'age'], icon: <User className="h-6 w-6" /> },
@@ -30,7 +27,8 @@ const steps = [
 const totalSteps = steps.length;
 
 type SurveyFormProps = {
-  onSurveyComplete: (suggestions: SuggestRelevantProjectsOutput) => void;
+  onSurveySubmit: (data: SurveyFormData) => void;
+  isSubmitting: boolean;
 };
 
 const stoveReasons = [
@@ -42,43 +40,34 @@ const stoveReasons = [
     { id: 'Other', label: 'Other' },
 ];
 
-const pageTurnVariants = {
-  enter: (direction: number) => ({
-    zIndex: 1,
-    x: direction > 0 ? '100%' : '-100%',
-    rotateY: 90,
-    opacity: 0,
-    scale: 0.9,
-  }),
-  center: {
-    zIndex: 2,
-    x: 0,
-    rotateY: 0,
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: [0.43, 0.13, 0.23, 0.96],
+const slideVariants = {
+    enter: (direction: number) => ({
+        x: direction > 0 ? '100%' : '-100%',
+        opacity: 0,
+    }),
+    center: {
+        zIndex: 1,
+        x: 0,
+        opacity: 1,
+        transition: {
+            duration: 0.3,
+            ease: "easeInOut",
+        },
     },
-  },
-  exit: (direction: number) => ({
-    zIndex: 1,
-    x: direction < 0 ? '100%' : '-100%',
-    rotateY: -90,
-    opacity: 0,
-    scale: 0.9,
-    transition: {
-      duration: 0.5,
-      ease: [0.43, 0.13, 0.23, 0.96],
-    },
-  }),
+    exit: (direction: number) => ({
+        zIndex: 0,
+        x: direction < 0 ? '100%' : '-100%',
+        opacity: 0,
+        transition: {
+            duration: 0.3,
+            ease: "easeInOut",
+        },
+    }),
 };
 
 
-export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
+export function SurveyForm({ onSurveySubmit, isSubmitting }: SurveyFormProps) {
   const [[page, direction], setPage] = useState([0, 0]);
-  const [isPending, startTransition] = useTransition();
-  const { toast } = useToast();
   const cardRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<SurveyFormData>({
@@ -135,18 +124,7 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
   };
 
   const onSubmit = (data: SurveyFormData) => {
-    startTransition(async () => {
-      const result = await getProjectSuggestions(data);
-      if (result.success && result.data) {
-        onSurveyComplete(result.data);
-      } else {
-        toast({
-          variant: "destructive",
-          title: "Submission Failed",
-          description: result.error || "An unknown error occurred.",
-        });
-      }
-    });
+    onSurveySubmit(data);
   };
 
   const currentStep = page;
@@ -167,18 +145,17 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
         <Progress value={progress} className="w-full h-2 [&>div]:bg-gradient-to-r [&>div]:from-primary [&>div]:to-accent" />
       </CardHeader>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} style={{ perspective: '1200px' }} className="overflow-hidden">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="overflow-hidden">
           <CardContent className="relative h-[700px] p-6">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={page}
                 custom={direction}
-                variants={pageTurnVariants}
+                variants={slideVariants}
                 initial="enter"
                 animate="center"
                 exit="exit"
                 className="absolute w-full h-full pr-12"
-                style={{ transformOrigin: 'center' }}
               >
                 {currentStep === 0 && (
                     <div className="space-y-4">
@@ -257,18 +234,18 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
           </CardContent>
 
           <CardFooter className="justify-between">
-            <Button type="button" variant="secondary" onClick={handlePrevious} disabled={currentStep === 0 || isPending}>
+            <Button type="button" variant="secondary" onClick={handlePrevious} disabled={currentStep === 0 || isSubmitting}>
               <ChevronLeft className="h-4 w-4" />
               Previous
             </Button>
             {currentStep < totalSteps - 1 ? (
-              <Button type="button" onClick={handleNext} disabled={isPending} className="bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button type="button" onClick={handleNext} disabled={isSubmitting} className="bg-accent text-accent-foreground hover:bg-accent/90">
                 Next
                 <ChevronRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button type="submit" disabled={!form.getValues().consent || isPending} className="bg-primary hover:bg-primary/90">
-                {isPending ? 'Submitting...' : 'Submit Survey'}
+              <Button type="submit" disabled={!form.getValues().consent || isSubmitting} className="bg-primary hover:bg-primary/90">
+                {isSubmitting ? 'Submitting...' : 'Submit Survey'}
               </Button>
             )}
           </CardFooter>
@@ -277,13 +254,3 @@ export function SurveyForm({ onSurveyComplete }: SurveyFormProps) {
     </Card>
   );
 }
-
-    
-
-    
-
-    
-
-
-
-    
