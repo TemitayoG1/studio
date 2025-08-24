@@ -42,10 +42,10 @@ export default function Home() {
                         <Image 
                             src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" 
                             alt="CarbonEx Logo" 
-                            width={64} 
-                            height={64} 
+                            width={80} 
+                            height={80} 
                             data-ai-hint="carbon company logo" 
-                            className="object-contain h-14 w-14" 
+                            className="object-contain h-16 w-16" 
                         />
                     </div>
                 </div>
