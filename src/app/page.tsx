@@ -80,7 +80,7 @@ export default function Home() {
                                 Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
                             </p>
                             <p>
-                                <strong>CarbonEx, Nicon Insurance, and eNetworksPay Microfinance Bank, seek to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
+                                <strong>CarbonEx, NICON Insurance, and eNetworksPay Microfinance Bank, seek to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
                             </p>
                         </CardContent>
                     </Card>
@@ -132,7 +132,7 @@ export default function Home() {
                     </div>
                 </CardHeader>
                 <CardContent className="p-3">
-                    <div className="grid grid-cols-5 gap-x-6 gap-y-3 place-items-center text-center">
+                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-6 gap-y-4 place-items-center text-center">
                         <div className="flex flex-col items-center gap-1">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={48} height={20} data-ai-hint="carbon company logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">CarbonEx</p>
