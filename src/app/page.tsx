@@ -35,17 +35,17 @@ export default function Home() {
             <Card className="relative bg-background/80 backdrop-blur-sm border-primary/20 shadow-2xl shadow-green-500/10">
               <CardContent className="p-6">
                 <div className="relative inline-block">
-                    <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground pr-12">
+                    <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground pr-16">
                         CarbonEx Profiler
                     </h1>
-                    <div className="absolute -bottom-2 right-0">
+                    <div className="absolute -bottom-4 right-0">
                         <Image 
                             src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" 
                             alt="CarbonEx Logo" 
-                            width={48} 
-                            height={48} 
+                            width={64} 
+                            height={64} 
                             data-ai-hint="carbon company logo" 
-                            className="object-contain h-10 w-10" 
+                            className="object-contain h-14 w-14" 
                         />
                     </div>
                 </div>
@@ -206,5 +206,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
