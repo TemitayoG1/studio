@@ -32,7 +32,7 @@ export default function Home() {
       <header className="w-full max-w-4xl text-center mb-12 z-10 p-4 sm:p-0">
         <div className="relative inline-block group">
           <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-primary rounded-lg blur-xl opacity-60 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
-            <Card className="relative bg-background/80 backdrop-blur-sm border-primary/20 shadow-2xl shadow-green-500/10">
+            <Card className="relative bg-black border-primary/20 shadow-2xl shadow-green-500/10">
               <CardContent className="p-6 flex justify-center items-center">
                 <Image 
                     src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" 
