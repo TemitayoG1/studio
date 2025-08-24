@@ -3,7 +3,7 @@
 
 import React, { useState, useTransition } from 'react';
 import Image from 'next/image';
-import { Leaf, Flame, HeartHandshake } from 'lucide-react';
+import { HeartHandshake } from 'lucide-react';
 import { SurveyForm } from '@/components/survey-form';
 import { ProjectSuggestions } from '@/components/project-suggestions';
 import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
@@ -34,11 +34,20 @@ export default function Home() {
           <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-primary rounded-lg blur-xl opacity-60 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
             <Card className="relative bg-background/80 backdrop-blur-sm border-primary/20 shadow-2xl shadow-green-500/10">
               <CardContent className="p-6">
-                <div className="flex items-center justify-center gap-4">
-                  <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={64} height={64} data-ai-hint="carbon company logo" className="object-contain h-12 w-auto" />
-                  <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground">
-                      CarbonEx Profiler
-                  </h1>
+                <div className="relative inline-block">
+                    <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground pr-12">
+                        CarbonEx Profiler
+                    </h1>
+                    <div className="absolute -bottom-2 right-0">
+                        <Image 
+                            src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" 
+                            alt="CarbonEx Logo" 
+                            width={48} 
+                            height={48} 
+                            data-ai-hint="carbon company logo" 
+                            className="object-contain h-10 w-10" 
+                        />
+                    </div>
                 </div>
               </CardContent>
             </Card>
@@ -197,3 +206,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
