@@ -170,6 +170,18 @@ export default function Home() {
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%203.59.15%20PM%20(1).jpeg?alt=media&token=8c1b71da-df99-4003-a1aa-342b9131fed9" alt="Hutzpa Logo" width={48} height={20} data-ai-hint="company logo" className="object-contain h-5 w-auto sm:h-5" />
                             <p className="text-xs font-semibold text-zinc-900">Hutzpa</p>
                         </div>
+                         <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%206.41.20%20PM.jpeg?alt=media&token=ee57962f-5b62-48de-b05f-333c86a99f20" alt="Financial Center for Sustainability Logo" width={48} height={20} data-ai-hint="finance center" className="object-contain h-5 w-auto sm:h-5" />
+                            <p className="text-xs font-semibold text-zinc-900">Financial Center for Sustainability</p>
+                        </div>
+                         <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%206.42.33%20PM.jpeg?alt=media&token=c63ce0a2-85bf-42b6-8f6d-7d3fbca5e677" alt="Nigeria Climate Innovation Centre Logo" width={48} height={20} data-ai-hint="climate innovation" className="object-contain h-5 w-auto sm:h-5" />
+                            <p className="text-xs font-semibold text-zinc-900">Nigeria Climate Innovation Centre</p>
+                        </div>
+                         <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%206.47.44%20PM.jpeg?alt=media&token=31758a15-ce4c-4396-8566-63744e26e35b" alt="Office for Nigerian Digital Innovation Logo" width={48} height={20} data-ai-hint="digital innovation" className="object-contain h-5 w-auto sm:h-5" />
+                            <p className="text-xs font-semibold text-zinc-900">Office for Nigerian Digital Innovation</p>
+                        </div>
                     </div>
                 </CardContent>
             </Card>
