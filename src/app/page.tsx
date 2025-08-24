@@ -132,7 +132,7 @@ export default function Home() {
                     </div>
                 </CardHeader>
                 <CardContent className="p-4">
-                    <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-center">
+                    <div className="grid grid-cols-3 md:grid-cols-5 gap-x-8 gap-y-4 place-items-center text-center">
                         <div className="flex flex-col items-center gap-1">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" alt="CarbonEx Logo" width={60} height={24} data-ai-hint="carbon company logo" className="object-contain" />
                             <p className="text-xs font-semibold text-zinc-900">CarbonEx</p>
