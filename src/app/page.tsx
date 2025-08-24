@@ -33,22 +33,15 @@ export default function Home() {
         <div className="relative inline-block group">
           <div className="absolute -inset-1 bg-gradient-to-r from-primary via-accent to-primary rounded-lg blur-xl opacity-60 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-pulse"></div>
             <Card className="relative bg-background/80 backdrop-blur-sm border-primary/20 shadow-2xl shadow-green-500/10">
-              <CardContent className="p-6">
-                <div className="relative inline-block">
-                    <h1 className="text-5xl md:text-6xl font-bold font-headline text-foreground pr-16">
-                        CarbonEx Profiler
-                    </h1>
-                    <div className="absolute -bottom-4 right-0">
-                        <Image 
-                            src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" 
-                            alt="CarbonEx Logo" 
-                            width={80} 
-                            height={80} 
-                            data-ai-hint="carbon company logo" 
-                            className="object-contain h-16 w-16" 
-                        />
-                    </div>
-                </div>
+              <CardContent className="p-6 flex justify-center items-center">
+                <Image 
+                    src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-12%20at%201.48.58%20AM.jpeg?alt=media&token=5b1112f0-0d3d-412c-ad93-6e6e8ffb97c9" 
+                    alt="CarbonEx Logo" 
+                    width={200} 
+                    height={200} 
+                    data-ai-hint="carbon company logo" 
+                    className="object-contain h-24 w-auto"
+                />
               </CardContent>
             </Card>
         </div>
