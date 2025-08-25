@@ -29,6 +29,7 @@ const totalSteps = steps.length;
 type SurveyFormProps = {
   onSurveySubmit: (data: SurveyFormData) => void;
   isSubmitting: boolean;
+  onStepChange: (step: number) => void;
 };
 
 const stoveReasons = [
@@ -66,7 +67,7 @@ const slideVariants = {
 };
 
 
-export function SurveyForm({ onSurveySubmit, isSubmitting }: SurveyFormProps) {
+export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: SurveyFormProps) {
   const [[page, direction], setPage] = useState([0, 0]);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -97,10 +98,11 @@ export function SurveyForm({ onSurveySubmit, isSubmitting }: SurveyFormProps) {
   });
   
   useEffect(() => {
+    onStepChange(page);
     if (cardRef.current) {
       cardRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-  }, [page]);
+  }, [page, onStepChange]);
 
   const { trigger, watch } = form;
   const watchCurrentStove = watch('currentStove');
