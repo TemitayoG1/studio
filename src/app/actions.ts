@@ -1,37 +1,13 @@
 
 "use server";
 
-import { suggestRelevantProjects, type SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
 import { db } from '@/lib/firebase';
 import type { SurveyFormData } from '@/lib/schema';
 import { collection, addDoc, getDocs, query, orderBy, Timestamp } from "firebase/firestore";
 
-export async function getProjectSuggestions(
+export async function submitSurvey(
     formData: SurveyFormData
-): Promise<{ success: boolean; data?: SuggestRelevantProjectsOutput; error?: string }> {
-
-    const userProfile = `
-        - Name: ${formData.name}
-        - Phone Number: ${formData.phoneNumber}
-        - Email: ${formData.email}
-        - Location: ${formData.village}, ${formData.lga}, ${formData.state}
-        - Gender: ${formData.gender}
-        - Age: ${formData.age}
-        - Household Size: ${formData.householdSize} people
-        - Is Primary Cook: ${formData.isPrimaryCook}
-        - Cooking Frequency: ${formData.cookingFrequency}
-        - Current Stove: ${formData.currentStove}
-        - Reason for Stove Choice: ${formData.stoveReason.join(', ')}
-        - Monthly Spending on Fuel: ${formData.monthlyFuelSpend}
-        - Monthly Income: ${formData.monthlyIncome}
-        - Would accept gas stove at ₦200/Kg: ${formData.acceptGasStove}
-        - Can afford gas stove without intervention: ${formData.canAffordGasStove}
-    `;
-
-    const availableProjects = `
-        1. Clean Cookstove Initiative: Provides efficient cookstoves that burn fuel more cleanly and efficiently. Ideal for families in rural or developing areas currently using traditional stoves or open fires. Reduces indoor air pollution and deforestation.
-    `;
-
+): Promise<{ success: boolean; error?: string }> {
     try {
         // Store the submission in Firestore
         await addDoc(collection(db, "surveySubmissions"), {
@@ -39,14 +15,10 @@ export async function getProjectSuggestions(
             submittedAt: Timestamp.now(),
         });
 
-        const result = await suggestRelevantProjects({
-            userProfile,
-            availableProjects,
-        });
-        return { success: true, data: result };
+        return { success: true };
     } catch (error) {
-        console.error("AI flow or DB error:", error);
-        return { success: false, error: 'Failed to get suggestions from AI or save submission.' };
+        console.error("DB error:", error);
+        return { success: false, error: 'Failed to save submission.' };
     }
 }
 

@@ -3,27 +3,26 @@
 
 import React, { useState, useTransition } from 'react';
 import Image from 'next/image';
-import { HeartHandshake } from 'lucide-react';
+import { HeartHandshake, CheckCircle2, RefreshCw } from 'lucide-react';
 import { SurveyForm } from '@/components/survey-form';
-import { ProjectSuggestions } from '@/components/project-suggestions';
-import type { SuggestRelevantProjectsOutput } from '@/ai/flows/suggest-relevant-projects';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { getProjectSuggestions } from './actions';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { submitSurvey } from './actions';
 import { type SurveyFormData } from '@/lib/schema';
 import { useToast } from '@/hooks/use-toast';
 
 
 export default function Home() {
-  const [suggestions, setSuggestions] = useState<SuggestRelevantProjectsOutput | null>(null);
   const [isPending, startTransition] = useTransition();
   const [currentStep, setCurrentStep] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
 
   const handleSurveySubmit = (data: SurveyFormData) => {
     startTransition(async () => {
-      const result = await getProjectSuggestions(data);
-      if (result.success && result.data) {
-        setSuggestions(result.data);
+      const result = await submitSurvey(data);
+      if (result.success) {
+        setSubmitted(true);
       } else {
         toast({
           variant: "destructive",
@@ -36,7 +35,7 @@ export default function Home() {
 
   const handleReset = () => {
     startTransition(() => {
-      setSuggestions(null);
+      setSubmitted(false);
       setCurrentStep(0);
     });
   };
@@ -73,6 +72,26 @@ export default function Home() {
     </div>
   );
 
+  const ThankYouCard = () => (
+     <Card className="w-full shadow-2xl border-border/60 bg-card/80 backdrop-blur-sm text-center">
+        <CardHeader>
+          <div className="flex flex-col items-center gap-3">
+            <CheckCircle2 className="h-12 w-12 text-primary" />
+            <CardTitle className="font-headline text-3xl">Thank You!</CardTitle>
+            <CardDescription>Your submission has been received.</CardDescription>
+          </div>
+        </CardHeader>
+        <CardContent>
+            <p>We appreciate you taking the time to complete the survey. Your input is valuable to us.</p>
+        </CardContent>
+        <CardFooter>
+          <Button onClick={handleReset} variant="outline" className="w-full">
+            <RefreshCw className="mr-2 h-4 w-4" /> Start Over
+          </Button>
+        </CardFooter>
+      </Card>
+  );
+
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 bg-background relative overflow-hidden">
        <div className="absolute inset-0 z-0"></div>
@@ -100,14 +119,11 @@ export default function Home() {
           {isPending ? (
             <div className="flex flex-col items-center justify-center text-center p-8 bg-card/80 backdrop-blur-sm rounded-lg shadow-2xl border">
               <div className="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
-              <h2 className="text-xl font-semibold text-foreground">Analyzing your profile...</h2>
-              <p className="text-muted-foreground">Our AI is finding the best projects for you.</p>
+              <h2 className="text-xl font-semibold text-foreground">Submitting your survey...</h2>
+              <p className="text-muted-foreground">Please wait a moment.</p>
             </div>
-          ) : suggestions ? (
-             <>
-                <IntroCard />
-                <ProjectSuggestions suggestions={suggestions} onReset={handleReset} />
-             </>
+          ) : submitted ? (
+             <ThankYouCard />
           ) : (
             <>
                 {currentStep === 0 && <IntroCard />}
