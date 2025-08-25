@@ -69,6 +69,7 @@ const slideVariants = {
 
 export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: SurveyFormProps) {
   const [[page, direction], setPage] = useState([0, 0]);
+  const [isPending, startTransition] = useTransition();
   const cardRef = useRef<HTMLDivElement>(null);
 
   const form = useForm<SurveyFormData>({
@@ -113,16 +114,20 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
     const output = await trigger(fields as (keyof SurveyFormData)[]);
 
     if (!output) return;
-
-    if (page < totalSteps - 1) {
-      setPage([page + 1, 1]);
-    }
+    
+    startTransition(() => {
+      if (page < totalSteps - 1) {
+        setPage([page + 1, 1]);
+      }
+    });
   };
 
   const handlePrevious = () => {
-    if (page > 0) {
-      setPage([page - 1, -1]);
-    }
+     startTransition(() => {
+        if (page > 0) {
+          setPage([page - 1, -1]);
+        }
+     });
   };
 
   const onSubmit = (data: SurveyFormData) => {
@@ -236,17 +241,17 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
           </CardContent>
 
           <CardFooter className="justify-between">
-            <Button type="button" variant="secondary" onClick={handlePrevious} disabled={currentStep === 0 || isSubmitting}>
+            <Button type="button" variant="outline" onClick={handlePrevious} disabled={currentStep === 0 || isSubmitting || isPending}>
               <ChevronLeft className="h-4 w-4" />
               Previous
             </Button>
             {currentStep < totalSteps - 1 ? (
-              <Button type="button" onClick={handleNext} disabled={isSubmitting} className="bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button type="button" onClick={handleNext} disabled={isSubmitting || isPending} className="bg-accent text-accent-foreground hover:bg-accent/90">
                 Next
                 <ChevronRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button type="submit" disabled={!form.getValues().consent || isSubmitting} className="bg-primary hover:bg-primary/90">
+              <Button type="submit" disabled={!form.getValues().consent || isSubmitting || isPending} className="bg-primary hover:bg-primary/90">
                 {isSubmitting ? 'Submitting...' : 'Submit Survey'}
               </Button>
             )}
