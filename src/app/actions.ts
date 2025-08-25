@@ -32,10 +32,12 @@ export async function getSurveySubmissions(): Promise<{ success: boolean; data?:
         const querySnapshot = await getDocs(q);
         const submissions = querySnapshot.docs.map(doc => {
             const data = doc.data();
+            const { submittedAt, ...restData } = data;
+            
             return {
                 id: doc.id,
-                submittedAt: (data.submittedAt as Timestamp).toDate().toLocaleString(),
-                ...data,
+                ...restData,
+                submittedAt: (submittedAt as Timestamp).toDate().toLocaleString(),
             } as (SurveyFormData & {id: string, submittedAt: string});
         });
         return { success: true, data: submissions };
