@@ -4,7 +4,6 @@ import { getSurveySubmissions } from '@/app/actions';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Users } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -34,7 +33,7 @@ export default async function AdminDashboard() {
                     </CardHeader>
                     <CardContent>
                         {error && <p className="text-destructive">{error}</p>}
-                        <ScrollArea className="h-[600px] w-full">
+                        <div className="w-full overflow-x-auto">
                             <Table>
                                 <TableHeader>
                                     <TableRow>
@@ -88,7 +87,7 @@ export default async function AdminDashboard() {
                                     )}
                                 </TableBody>
                             </Table>
-                        </ScrollArea>
+                        </div>
                     </CardContent>
                 </Card>
             </main>
