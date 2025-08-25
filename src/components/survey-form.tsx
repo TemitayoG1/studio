@@ -115,19 +115,19 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
 
     if (!output) return;
     
-    startTransition(() => {
-      if (page < totalSteps - 1) {
-        setPage([page + 1, 1]);
-      }
-    });
+    if (page < totalSteps - 1) {
+        startTransition(() => {
+            setPage([page + 1, 1]);
+        });
+    }
   };
 
   const handlePrevious = () => {
-     startTransition(() => {
-        if (page > 0) {
+     if (page > 0) {
+        startTransition(() => {
           setPage([page - 1, -1]);
-        }
-     });
+        });
+     }
   };
 
   const onSubmit = (data: SurveyFormData) => {
