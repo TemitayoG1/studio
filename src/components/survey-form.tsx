@@ -153,7 +153,7 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="overflow-hidden">
-          <CardContent className="relative min-h-[700px] p-6">
+          <CardContent className="p-6">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={page}
@@ -162,7 +162,6 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="absolute w-full pr-12"
               >
                 {currentStep === 0 && (
                     <div className="space-y-4">
