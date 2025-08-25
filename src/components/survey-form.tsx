@@ -162,7 +162,7 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="absolute w-full h-full pr-12"
+                className="absolute w-full pr-12"
               >
                 {currentStep === 0 && (
                     <div className="space-y-4">
