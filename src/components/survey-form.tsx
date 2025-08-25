@@ -152,8 +152,8 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
         <Progress value={progress} className="w-full h-2 [&>div]:bg-gradient-to-r [&>div]:from-primary [&>div]:to-accent" />
       </CardHeader>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="overflow-hidden">
-          <CardContent className="p-6">
+        <form onSubmit={form.handleSubmit(onSubmit)}>
+          <CardContent className="p-6 min-h-[550px]">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={page}
