@@ -9,7 +9,6 @@ export async function submitSurvey(
     formData: SurveyFormData
 ): Promise<{ success: boolean; error?: string }> {
     try {
-        // Store the submission in Firestore
         await addDoc(collection(db, "surveySubmissions"), {
             ...formData,
             submittedAt: Timestamp.now(),
