@@ -241,12 +241,12 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
           </CardContent>
 
           <CardFooter className="justify-between">
-            <Button type="button" variant="outline" onClick={handlePrevious} disabled={currentStep === 0 || isSubmitting || isPending}>
+            <Button type="button" onClick={handlePrevious} disabled={currentStep === 0 || isSubmitting || isPending} className="bg-amber-500 text-white hover:bg-amber-600">
               <ChevronLeft className="h-4 w-4" />
               Previous
             </Button>
             {currentStep < totalSteps - 1 ? (
-              <Button type="button" onClick={handleNext} disabled={isSubmitting || isPending} className="bg-accent text-accent-foreground hover:bg-accent/90">
+              <Button type="button" onClick={handleNext} disabled={isSubmitting || isPending} className="bg-amber-500 text-white hover:bg-amber-600">
                 Next
                 <ChevronRight className="h-4 w-4" />
               </Button>
