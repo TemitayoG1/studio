@@ -47,9 +47,14 @@ export default async function AdminDashboard() {
                                         <TableHead>Location</TableHead>
                                         <TableHead>Gender</TableHead>
                                         <TableHead>Household Size</TableHead>
+                                        <TableHead>Primary Cook</TableHead>
+                                        <TableHead>Cooking Frequency</TableHead>
                                         <TableHead>Monthly Fuel Spend</TableHead>
                                         <TableHead>Monthly Income</TableHead>
                                         <TableHead>Current Stove</TableHead>
+                                        <TableHead>Stove Reason</TableHead>
+                                        <TableHead>Accept Gas Stove</TableHead>
+                                        <TableHead>Can Afford Gas Stove</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -64,14 +69,19 @@ export default async function AdminDashboard() {
                                             <TableCell>{`${sub.village}, ${sub.lga}`}</TableCell>
                                             <TableCell>{sub.gender}</TableCell>
                                             <TableCell>{sub.householdSize}</TableCell>
+                                            <TableCell>{sub.isPrimaryCook}</TableCell>
+                                            <TableCell>{sub.cookingFrequency}</TableCell>
                                             <TableCell>{sub.monthlyFuelSpend}</TableCell>
                                             <TableCell>{sub.monthlyIncome}</TableCell>
                                             <TableCell>{sub.currentStove === 'Other' ? sub.otherStove : sub.currentStove}</TableCell>
+                                            <TableCell className="max-w-[200px] truncate">{sub.stoveReason.includes('Other') ? sub.otherReason : sub.stoveReason.join(', ')}</TableCell>
+                                            <TableCell>{sub.acceptGasStove}</TableCell>
+                                            <TableCell>{sub.canAffordGasStove}</TableCell>
                                         </TableRow>
                                     ))}
                                     {(!submissions || submissions.length === 0) && (
                                         <TableRow>
-                                            <TableCell colSpan={12} className="h-24 text-center">
+                                            <TableCell colSpan={17} className="h-24 text-center">
                                                 No submissions yet.
                                             </TableCell>
                                         </TableRow>
