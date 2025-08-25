@@ -40,21 +40,21 @@ export default async function AdminDashboard() {
                                     <TableRow>
                                         <TableHead>Submitted At</TableHead>
                                         <TableHead>Name</TableHead>
-                                        <TableHead>State</TableHead>
-                                        <TableHead>Age</TableHead>
-                                        <TableHead>Email</TableHead>
                                         <TableHead>Phone</TableHead>
+                                        <TableHead>Email</TableHead>
                                         <TableHead>Location</TableHead>
+                                        <TableHead>State</TableHead>
                                         <TableHead>Gender</TableHead>
+                                        <TableHead>Age</TableHead>
                                         <TableHead>Household Size</TableHead>
                                         <TableHead>Primary Cook</TableHead>
                                         <TableHead>Cooking Frequency</TableHead>
-                                        <TableHead>Monthly Fuel Spend</TableHead>
-                                        <TableHead>Monthly Income</TableHead>
                                         <TableHead>Current Stove</TableHead>
                                         <TableHead>Stove Reason</TableHead>
                                         <TableHead>Accept Gas Stove</TableHead>
                                         <TableHead>Can Afford Gas Stove</TableHead>
+                                        <TableHead>Monthly Fuel Spend</TableHead>
+                                        <TableHead>Monthly Income</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -62,21 +62,21 @@ export default async function AdminDashboard() {
                                         <TableRow key={sub.id}>
                                             <TableCell>{sub.submittedAt}</TableCell>
                                             <TableCell className="font-medium">{sub.name}</TableCell>
-                                            <TableCell>{sub.state}</TableCell>
-                                            <TableCell>{sub.age}</TableCell>
-                                            <TableCell>{sub.email}</TableCell>
                                             <TableCell>{sub.phoneNumber}</TableCell>
+                                            <TableCell>{sub.email}</TableCell>
                                             <TableCell>{`${sub.village}, ${sub.lga}`}</TableCell>
+                                            <TableCell>{sub.state}</TableCell>
                                             <TableCell>{sub.gender}</TableCell>
+                                            <TableCell>{sub.age}</TableCell>
                                             <TableCell>{sub.householdSize}</TableCell>
                                             <TableCell>{sub.isPrimaryCook}</TableCell>
                                             <TableCell>{sub.cookingFrequency}</TableCell>
-                                            <TableCell>{sub.monthlyFuelSpend}</TableCell>
-                                            <TableCell>{sub.monthlyIncome}</TableCell>
                                             <TableCell>{sub.currentStove === 'Other' ? sub.otherStove : sub.currentStove}</TableCell>
                                             <TableCell className="max-w-[200px] truncate">{sub.stoveReason.includes('Other') ? sub.otherReason : sub.stoveReason.join(', ')}</TableCell>
                                             <TableCell>{sub.acceptGasStove}</TableCell>
                                             <TableCell>{sub.canAffordGasStove}</TableCell>
+                                            <TableCell>{sub.monthlyFuelSpend}</TableCell>
+                                            <TableCell>{sub.monthlyIncome}</TableCell>
                                         </TableRow>
                                     ))}
                                     {(!submissions || submissions.length === 0) && (
