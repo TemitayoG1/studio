@@ -27,16 +27,15 @@ export async function getSurveySubmissions(): Promise<{ success: boolean; data?:
     try {
         const q = query(
             collection(db, "surveySubmissions"),
-            orderBy("state", "asc"),
-            orderBy("age", "asc")
+            orderBy("submittedAt", "desc")
         );
         const querySnapshot = await getDocs(q);
         const submissions = querySnapshot.docs.map(doc => {
             const data = doc.data();
             return {
                 id: doc.id,
-                ...data,
                 submittedAt: (data.submittedAt as Timestamp).toDate().toLocaleString(),
+                ...data,
             } as (SurveyFormData & {id: string, submittedAt: string});
         });
         return { success: true, data: submissions };

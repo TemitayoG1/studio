@@ -7,6 +7,8 @@ import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Users } from 'lucide-react';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminDashboard() {
     const { success, data: submissions, error } = await getSurveySubmissions();
 
@@ -27,7 +29,7 @@ export default async function AdminDashboard() {
                     <CardHeader>
                         <CardTitle>Survey Submissions</CardTitle>
                         <CardDescription>
-                            A total of <Badge variant="secondary">{submissions?.length ?? 0}</Badge> submissions have been recorded. Sorted by State, then Age.
+                            A total of <Badge variant="secondary">{submissions?.length ?? 0}</Badge> submissions have been recorded. Sorted by submission time.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
