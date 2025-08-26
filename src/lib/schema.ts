@@ -12,7 +12,7 @@ export const formSchema = z.object({
     gender: z.enum(['Male', 'Female']),
     age: z.coerce.number().min(18, { message: 'You must be at least 18 years old.' }).max(120, { message: 'Age seems too high.' }),
     
-    householdSize: z.enum(['1-3', '4-6', '7-9', '10+']),
+    householdSize: z.enum(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10+']),
     isPrimaryCook: z.enum(['Yes', 'No', 'Shared responsibility']),
     
     cookingFrequency: z.enum(['Once', 'Twice', 'Three times', 'More than three times']),

@@ -41,6 +41,8 @@ const stoveReasons = [
     { id: 'Other', label: 'Other' },
 ];
 
+const householdSizes = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10+'];
+
 const slideVariants = {
     enter: (direction: number) => ({
         x: direction > 0 ? '100%' : '-100%',
@@ -83,7 +85,7 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
       state: '',
       gender: 'Female',
       age: 18,
-      householdSize: '1-3',
+      householdSize: '1',
       isPrimaryCook: 'Yes',
       cookingFrequency: 'Three times',
       currentStove: 'Traditional firewood stove',
@@ -153,7 +155,7 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
       </CardHeader>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)}>
-          <CardContent className="p-6 min-h-[550px]">
+          <CardContent className="p-6">
             <AnimatePresence initial={false} custom={direction} mode="wait">
               <motion.div
                 key={page}
@@ -177,7 +179,22 @@ export function SurveyForm({ onSurveySubmit, isSubmitting, onStepChange }: Surve
                 )}
                 {currentStep === 1 && (
                     <div className="space-y-6">
-                        <FormField control={form.control} name="householdSize" render={({ field }) => ( <FormItem> <FormLabel>How many people are in your family/household?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-2 gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="1-3" /></FormControl><FormLabel className="font-normal">1–3</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="4-6" /></FormControl><FormLabel className="font-normal">4–6</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="7-9" /></FormControl><FormLabel className="font-normal">7–9</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="10+" /></FormControl><FormLabel className="font-normal">10+</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
+                        <FormField control={form.control} name="householdSize" render={({ field }) => ( 
+                          <FormItem> 
+                            <FormLabel>How many people are in your family/household?</FormLabel> 
+                            <FormControl>
+                              <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-2 sm:grid-cols-5 gap-4">
+                                {householdSizes.map(size => (
+                                  <FormItem key={size} className="flex items-center space-x-2">
+                                    <FormControl><RadioGroupItem value={size} /></FormControl>
+                                    <FormLabel className="font-normal">{size}</FormLabel>
+                                  </FormItem>
+                                ))}
+                              </RadioGroup>
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
                         <FormField control={form.control} name="isPrimaryCook" render={({ field }) => ( <FormItem> <FormLabel>Are you the primary caregiver/cook/chef in your household?</FormLabel> <FormControl><RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-2 gap-4"><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Yes" /></FormControl><FormLabel className="font-normal">Yes</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="No" /></FormControl><FormLabel className="font-normal">No</FormLabel></FormItem><FormItem className="flex items-center space-x-2"><FormControl><RadioGroupItem value="Shared responsibility" /></FormControl><FormLabel className="font-normal">Shared responsibility</FormLabel></FormItem></RadioGroup></FormControl><FormMessage /></FormItem>)} />
                     </div>
                 )}
