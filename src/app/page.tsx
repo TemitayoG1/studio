@@ -65,7 +65,7 @@ export default function Home() {
                     Current financing schemes are either too rigid, too risky, or too disconnected from real household dynamics, resulting in limited adoption. This creates an urgent need for innovative credit mechanisms, grounded in AI-driven risk assessment, that can balance social impact with financial sustainability.
                 </p>
                 <p>
-                    <strong>CarbonEx, NICON Insurance, and eNetworksPay Microfinance Bank, seek to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
+                    <strong>CarbonEx, NICON Insurance, eNetworksPay Microfinance Bank and other partnering institutions, seek to develop and validate a novel AI-driven credit financing model to accelerate clean energy access for low-income households in Nigeria.</strong>
                 </p>
             </CardContent>
         </Card>
@@ -227,3 +227,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
