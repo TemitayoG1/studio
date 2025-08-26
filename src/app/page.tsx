@@ -179,7 +179,7 @@ export default function Home() {
                             <p className="text-xs font-semibold text-zinc-900">GSFN</p>
                         </div>
                         <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%203.59.15%20PM%20(1).jpeg?alt=media&token=8c1b71da-df99-4003-a1aa-342b9131fed9" alt="Hutzpa Logo" width={48} height={20} data-ai-hint="company logo" className="object-contain h-5 w-auto sm:h-5" />
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/Hutzpa.jpeg?alt=media&token=8c1b71da-df99-4003-a1aa-342b9131fed9" alt="Hutzpa Logo" width={48} height={20} data-ai-hint="company logo" className="object-contain h-5 w-auto sm:h-5" />
                             <p className="text-xs font-semibold text-zinc-900">Hutzpa</p>
                         </div>
                          <div className="flex flex-col items-center gap-1">
@@ -227,5 +227,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
