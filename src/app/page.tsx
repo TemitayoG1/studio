@@ -198,6 +198,10 @@ export default function Home() {
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-24%20at%203.59.15%20PM.jpeg?alt=media&token=b23c7cc7-8c2f-4e23-8072-366e477383f4" alt="NIGCOMSAT Logo" width={48} height={20} data-ai-hint="government agency logo" className="object-contain h-5 w-auto sm:h-5" />
                             <p className="text-xs font-semibold text-zinc-900">NIGCOMSAT</p>
                         </div>
+                        <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-28%20at%202.16.08%20PM.jpeg?alt=media&token=3734c776-72fa-4eba-a613-63f00df2a1b2" alt="UA Insurance Brokers Ltd Logo" width={48} height={20} data-ai-hint="insurance brokers logo" className="object-contain h-5 w-auto sm:h-5" />
+                            <p className="text-xs font-semibold text-zinc-900">UA Insurance Brokers</p>
+                        </div>
                     </div>
                 </CardContent>
             </Card>
