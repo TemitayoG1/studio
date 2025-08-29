@@ -147,6 +147,10 @@ export default function Home() {
                 <CardContent className="p-3">
                     <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-2 sm:gap-x-6 gap-y-4 place-items-center text-center">
                          <div className="flex flex-col items-center gap-1">
+                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-29%20at%201.49.26%20PM.jpeg?alt=media&token=4725e46e-cacd-4b21-bab3-ef411fd63948" alt="Fed. Min. of Innovation, Science and Tech" width={48} height={20} data-ai-hint="government ministry logo" className="object-contain h-5 w-auto sm:h-5" />
+                            <p className="text-xs font-semibold text-zinc-900">FMIST</p>
+                        </div>
+                        <div className="flex flex-col items-center gap-1">
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/Screenshot%202025-08-23%2013.16.30.png?alt=media&token=4fccc0fb-3df9-4935-b96c-4da4a15615ed" alt="NICON Insurance Logo" width={48} height={20} data-ai-hint="insurance company logo" className="object-contain h-5 w-auto sm:h-5" />
                             <p className="text-xs font-semibold text-zinc-900">NICON Insurance</p>
                         </div>
@@ -202,10 +206,6 @@ export default function Home() {
                             <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-28%20at%202.16.08%20PM.jpeg?alt=media&token=3734c776-72fa-4eba-a613-63f00df2a1b2" alt="UA Insurance Brokers Ltd Logo" width={48} height={20} data-ai-hint="insurance brokers logo" className="object-contain h-5 w-auto sm:h-5" />
                             <p className="text-xs font-semibold text-zinc-900">UA Insurance Brokers</p>
                         </div>
-                        <div className="flex flex-col items-center gap-1">
-                            <Image src="https://firebasestorage.googleapis.com/v0/b/carbonex-profiler.firebasestorage.app/o/WhatsApp%20Image%202025-08-29%20at%201.49.26%20PM.jpeg?alt=media&token=4725e46e-cacd-4b21-bab3-ef411fd63948" alt="Fed. Min. of Innovation, Science and Tech" width={48} height={20} data-ai-hint="government ministry logo" className="object-contain h-5 w-auto sm:h-5" />
-                            <p className="text-xs font-semibold text-zinc-900">FMIST</p>
-                        </div>
                     </div>
                 </CardContent>
             </Card>
@@ -240,3 +240,6 @@ export default function Home() {
 
     
 
+
+
+    
