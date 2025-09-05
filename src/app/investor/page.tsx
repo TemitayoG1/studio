@@ -1,0 +1,92 @@
+
+import React from 'react';
+import { getSurveySubmissions } from '@/app/actions';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { Briefcase } from 'lucide-react';
+
+export const dynamic = 'force-dynamic';
+
+export default async function InvestorDashboard() {
+    const { success, data: submissions, error } = await getSurveySubmissions({ includePII: false });
+
+    return (
+        <div className="min-h-screen w-full bg-background text-foreground p-4 sm:p-6 lg:p-8">
+            <header className="mb-8">
+                <h1 className="text-4xl font-bold font-headline text-primary flex items-center gap-3">
+                    <Briefcase className="h-10 w-10" />
+                    Investor Dashboard
+                </h1>
+                <p className="text-muted-foreground">
+                    Viewing anonymized survey submissions from the CarbonEx Profiler.
+                </p>
+            </header>
+
+            <main>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Anonymized Survey Submissions</CardTitle>
+                        <CardDescription>
+                            A total of <Badge variant="secondary">{submissions?.length ?? 0}</Badge> submissions have been recorded. User phone numbers and emails have been excluded.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        {error && <p className="text-destructive">{error}</p>}
+                        <div className="w-full overflow-x-auto">
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Submitted At</TableHead>
+                                        <TableHead>Name</TableHead>
+                                        <TableHead>Location</TableHead>
+                                        <TableHead>State</TableHead>
+                                        <TableHead>Gender</TableHead>
+                                        <TableHead>Age</TableHead>
+                                        <TableHead>Household Size</TableHead>
+                                        <TableHead>Primary Cook</TableHead>
+                                        <TableHead>Cooking Frequency</TableHead>
+                                        <TableHead>Current Stove</TableHead>
+                                        <TableHead>Stove Reason</TableHead>
+                                        <TableHead>Accept Gas Stove</TableHead>
+                                        <TableHead>Can Afford Gas Stove</TableHead>
+                                        <TableHead>Monthly Fuel Spend</TableHead>
+                                        <TableHead>Monthly Income</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {submissions && submissions.map((sub) => (
+                                        <TableRow key={sub.id}>
+                                            <TableCell>{sub.submittedAt}</TableCell>
+                                            <TableCell className="font-medium">{sub.name}</TableCell>
+                                            <TableCell>{`${sub.village}, ${sub.lga}`}</TableCell>
+                                            <TableCell>{sub.state}</TableCell>
+                                            <TableCell>{sub.gender}</TableCell>
+                                            <TableCell>{sub.age}</TableCell>
+                                            <TableCell>{sub.householdSize}</TableCell>
+                                            <TableCell>{sub.isPrimaryCook}</TableCell>
+                                            <TableCell>{sub.cookingFrequency}</TableCell>
+                                            <TableCell>{sub.currentStove === 'Other' ? sub.otherStove : sub.currentStove}</TableCell>
+                                            <TableCell className="max-w-[200px] truncate">{sub.stoveReason && Array.isArray(sub.stoveReason) ? (sub.stoveReason.includes('Other') ? sub.otherReason : sub.stoveReason.join(', ')) : ''}</TableCell>
+                                            <TableCell>{sub.acceptGasStove}</TableCell>
+                                            <TableCell>{sub.canAffordGasStove}</TableCell>
+                                            <TableCell>{sub.monthlyFuelSpend}</TableCell>
+                                            <TableCell>{sub.monthlyIncome}</TableCell>
+                                        </TableRow>
+                                    ))}
+                                    {(!submissions || submissions.length === 0) && (
+                                        <TableRow>
+                                            <TableCell colSpan={15} className="h-24 text-center">
+                                                No submissions yet.
+                                            </TableCell>
+                                        </TableRow>
+                                    )}
+                                </TableBody>
+                            </Table>
+                        </div>
+                    </CardContent>
+                </Card>
+            </main>
+        </div>
+    );
+}

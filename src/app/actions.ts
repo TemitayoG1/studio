@@ -22,7 +22,7 @@ export async function submitSurvey(
 }
 
 
-export async function getSurveySubmissions(): Promise<{ success: boolean; data?: (SurveyFormData & {id: string, submittedAt: string})[]; error?: string }> {
+export async function getSurveySubmissions({ includePII = true } = {}): Promise<{ success: boolean; data?: (Partial<SurveyFormData> & {id: string, submittedAt: string})[]; error?: string }> {
     try {
         const q = query(
             collection(db, "surveySubmissions"),
@@ -32,12 +32,19 @@ export async function getSurveySubmissions(): Promise<{ success: boolean; data?:
         const submissions = querySnapshot.docs.map(doc => {
             const data = doc.data();
             const { submittedAt, ...restData } = data;
-            
-            return {
+
+            const submissionData: Partial<SurveyFormData> & {id: string, submittedAt: string} = {
                 id: doc.id,
                 ...restData,
                 submittedAt: (submittedAt as Timestamp).toDate().toLocaleString(),
-            } as (SurveyFormData & {id: string, submittedAt: string});
+            };
+
+            if (!includePII) {
+                delete submissionData.email;
+                delete submissionData.phoneNumber;
+            }
+            
+            return submissionData;
         });
         return { success: true, data: submissions };
     } catch (error) {
@@ -45,3 +52,4 @@ export async function getSurveySubmissions(): Promise<{ success: boolean; data?:
         return { success: false, error: 'Failed to fetch survey submissions.' };
     }
 }
+

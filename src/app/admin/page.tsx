@@ -71,7 +71,7 @@ export default async function AdminDashboard() {
                                             <TableCell>{sub.isPrimaryCook}</TableCell>
                                             <TableCell>{sub.cookingFrequency}</TableCell>
                                             <TableCell>{sub.currentStove === 'Other' ? sub.otherStove : sub.currentStove}</TableCell>
-                                            <TableCell className="max-w-[200px] truncate">{sub.stoveReason.includes('Other') ? sub.otherReason : sub.stoveReason.join(', ')}</TableCell>
+                                            <TableCell className="max-w-[200px] truncate">{sub.stoveReason && Array.isArray(sub.stoveReason) ? (sub.stoveReason.includes('Other') ? sub.otherReason : sub.stoveReason.join(', ')) : ''}</TableCell>
                                             <TableCell>{sub.acceptGasStove}</TableCell>
                                             <TableCell>{sub.canAffordGasStove}</TableCell>
                                             <TableCell>{sub.monthlyFuelSpend}</TableCell>
